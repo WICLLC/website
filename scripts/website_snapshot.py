@@ -71,7 +71,9 @@ def main():
         deployed_index = sha256(f.read())
     live, matched, headers = live_index(url, deployed_index)
 
-    put(prefix + 'site.tar.gz', tar)
+    # Glacier Instant Retrieval for the multi-MB archive (83% cheaper than
+    # Standard, same instant download); small files stay in Standard (<128 KB min).
+    put(prefix + 'site.tar.gz', tar, storage_class='GLACIER_IR')
     put(prefix + 'live-index.html', live)
     put_json(prefix + 'manifest.json', {
         'captured_at_utc': t.isoformat(timespec='seconds'), 'site_url': url, 'commit': full_commit,

@@ -708,14 +708,14 @@ def build_calendar(previous):
                 failed += 1
                 errors.append(f'{name}: {e}')
                 diag(f'[calendar:{ident}] {traceback.format_exc()}')
-        if failed == len(sources):
-            times = set((prev.get(ident) or {}).get('upcoming', []))
+        if failed:
+            times.update((prev.get(ident) or {}).get('upcoming', []))
         row['upcoming'] = sorted(t for t in times if t > now.strftime('%Y-%m-%dT%H:%M'))[:3]
         diag(f'[calendar] {ident} upcoming: {row["upcoming"]}')
         reports.append(row)
     if len(errors) == len(CALENDAR):
         raise SectionError('; '.join(errors))
-    return {'checked': now.strftime('%Y-%m-%dT%H:%M'), 'reports': reports}, errors
+    return {'checked': now.strftime('%Y-%m-%d'), 'reports': reports}, errors
 
 
 def build_cot(previous):

@@ -42,11 +42,14 @@ def log(msg):
     print(msg, flush=True)
 
 
-def put(key, body, content_type=None):
+def put(key, body, content_type=None, storage_class=None):
     ext = os.path.splitext(key)[1].lower()
-    s3.put_object(Bucket=BUCKET, Key=key, Body=body, ChecksumAlgorithm='SHA256',
+    params = dict(Bucket=BUCKET, Key=key, Body=body, ChecksumAlgorithm='SHA256',
                   ContentType=content_type or TYPES.get(ext, 'application/octet-stream'))
-    log(f'  + s3://{BUCKET}/{key}')
+    if storage_class:
+        params['StorageClass'] = storage_class
+    s3.put_object(**params)
+    log(f'  + s3://{BUCKET}/{key}' + (f' ({storage_class})' if storage_class else ''))
 
 
 def put_json(key, obj):

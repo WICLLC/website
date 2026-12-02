@@ -12,13 +12,15 @@
 # GitHub often starts scheduled runs 5-20 min late; times avoid :00 because
 # the top of the hour is the most delayed.
 #
-# Commits only when data actually changed. Scheduled runs deploy only when
-# data changed, except the last evening run, which always deploys so every
-# weekday has a website snapshot for the archive's missed-run check (Policy
-# Article 10.IV); on days that already deployed, that is a second, identical
-# snapshot. If any section fails, the page keeps that section's last good
-# data, and this workflow is marked failed so GitHub emails you (Settings >
-# Notifications > Actions > failed workflows only).
+# Commits when data or diagnostics changed, and deploys only when deployed site
+# files actually changed (ignoring diagnostics-only diffs). On the last evening
+# run (23:05 UTC), also deploys as a fallback if no site change was committed
+# yet today (Central time), so every weekday has a website snapshot for the
+# archive's missed-run check (Policy Article 10.IV) without taking a second,
+# identical snapshot on days that already deployed. If any section fails, the
+# page keeps that section's last good data, and this workflow is marked failed
+# so GitHub emails you (Settings > Notifications > Actions > failed workflows
+# only).
 #
 # Every change to the site (new data, or anything pushed to main) is deployed
 # by deploy_site.yml, which also archives a snapshot (Policy Article 9.I).
@@ -33,7 +35,7 @@ on:
     - cron: '50 16,17,19,20 * * 1-5'
     # Evening catch-all. CDT: 5:05p 6:05p      CST: 4:05p 5:05p
     - cron: '5 22 * * 1-5'
-    # Last run of the day; always deploys (see the deploy job). Keep in sync.
+    # Last run of the day; fallback deploy if nothing deployed yet today. Keep in sync.
     - cron: '5 23 * * 1-5'
   # Anything pushed to main (a new article, a template edit) rebuilds and redeploys.
   push:
@@ -55,9 +57,12 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      daily_fallback: ${{ steps.commit.outputs.daily_fallback }}
       sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -78,11 +83,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html sitemap.xml data/ cot/ publications/covers/
-          if ! git diff --staged --quiet; then
-            git commit -m "Market data update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          if ! git diff --staged --quiet -- index.html sitemap.xml cot/ publications/covers/; then
             echo "changed=1" >> "$GITHUB_OUTPUT"
           fi
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Market data update $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+          today_ct=$(TZ=America/Chicago date +'%Y-%m-%d')
+          last_site_day=$(TZ=America/Chicago git log -1 --date=format-local:%Y-%m-%d --format=%cd -- index.html sitemap.xml cot/ publications/ assets/ 404.html)
+          if [ "$last_site_day" != "$today_ct" ]; then
+            echo "daily_fallback=1" >> "$GITHUB_OUTPUT"
+          fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Report failed sections
@@ -93,10 +105,10 @@ jobs:
 
   deploy:
     needs: update
-    # Deploy when the build committed new data, a person pushed/ran it, or it's
-    # the last evening run (daily snapshot). Runs even if a data section
-    # failed: the page then shows last good data.
-    if: always() && needs.update.outputs.sha != '' && (needs.update.outputs.changed == '1' || github.event_name != 'schedule' || github.event.schedule == '5 23 * * 1-5')
+    # Deploy when deployed site files changed, a person pushed/ran it, or it's
+    # the last evening run and nothing deployed yet today (daily snapshot).
+    # Runs even if a data section failed: the page then shows last good data.
+    if: always() && needs.update.outputs.sha != '' && (needs.update.outputs.changed == '1' || github.event_name != 'schedule' || (github.event.schedule == '5 23 * * 1-5' && needs.update.outputs.daily_fallback == '1'))
     uses: ./.github/workflows/deploy_site.yml
     with:
       ref: ${{ needs.update.outputs.sha }}
