@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -62,7 +62,7 @@
     }
    ]
   },
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
  },
  "cot": {
   "data": {
@@ -3220,6 +3220,8 @@
   "data": {
    "items": [
     {
+     "archive_url": "https://web.archive.org/web/20261204095723/https://wicllc.org/publications/2026-12-3-no-bones-in-ice-cream.pdf",
+     "archived": "2026-12-04T03:57",
      "author": "Mitch Clodfelter",
      "cover": "2026-12-3-no-bones-in-ice-cream.jpg",
      "date": "2026-12-03",

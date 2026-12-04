@@ -930,7 +930,6 @@ SectionError: WAOB WASDE page HTTP 403
 [calendar] CattOnFe upcoming: ['2026-12-18T14:00']
 [ESMIS] HogsPigs -> HTTP 200
 [calendar] HogsPigs upcoming: ['2026-12-23T14:00']
-[pub] 2026-12-3-no-bones-in-ice-cream.pdf not live yet at https://wicllc.org/publications/2026-12-3-no-bones-in-ice-cream.pdf; archive later
 [pub] 2026-12-3-no-bones-in-ice-cream.pdf: 2026-12-03 'No Bones in Ice Cream'
 [pub] 2026-11-5-what-happens-when-cheap-gets-cheaper.pdf: 2026-11-06 'What Happens When Cheap Gets Cheaper'
 [pub] 2026-11-25-its-a-big-club.pdf: 2026-11-25 'Its a Big Club, and You Ain’t in It'
