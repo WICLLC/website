@@ -546,7 +546,7 @@
     "ref": "2026-11-01"
    },
    "cutout": {
-    "choice": 366.04,
+    "choice": 367.8,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
@@ -3163,50 +3163,50 @@
       "select": 348.69
      },
      {
-      "choice": 366.04,
-      "date": "2026-12-07",
-      "select": 353.75
+      "choice": 367.8,
+      "date": "2026-12-08",
+      "select": 355.16
      }
     ],
     "primals": [
      {
-      "choice": 715.85,
+      "choice": 729.18,
       "primal": "Rib",
-      "select": 643.72
+      "select": 656.99
      },
      {
-      "choice": 306.89,
+      "choice": 304.82,
       "primal": "Chuck",
-      "select": 311.03
+      "select": 315.33
      },
      {
-      "choice": 282.62,
+      "choice": 281.07,
       "primal": "Round",
-      "select": 287.94
+      "select": 282.86
      },
      {
-      "choice": 454.83,
+      "choice": 461.14,
       "primal": "Loin",
-      "select": 426.0
+      "select": 425.47
      },
      {
-      "choice": 273.36,
+      "choice": 273.98,
       "primal": "Brisket",
-      "select": 266.16
+      "select": 267.9
      },
      {
-      "choice": 213.02,
+      "choice": 211.33,
       "primal": "Plate",
-      "select": 213.02
+      "select": 211.33
      },
      {
-      "choice": 152.14,
+      "choice": 150.58,
       "primal": "Flank",
-      "select": 152.41
+      "select": 149.43
      }
     ],
-    "report_date": "2026-12-07",
-    "select": 353.75
+    "report_date": "2026-12-08",
+    "select": 355.16
    },
    "hogs": {
     "all": 74301700.0,
@@ -3219,7 +3219,7 @@
     "ref": "2026-09-01"
    }
   },
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
  },
  "publications": {
   "data": {
