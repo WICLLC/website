@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-09",
+   "checked": "2026-12-10",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -62,7 +62,7 @@
     }
    ]
   },
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
  },
  "cot": {
   "data": {
@@ -546,7 +546,7 @@
     "ref": "2026-11-01"
    },
    "cutout": {
-    "choice": 367.8,
+    "choice": 365.62,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
@@ -3163,50 +3163,50 @@
       "select": 348.69
      },
      {
-      "choice": 367.8,
-      "date": "2026-12-08",
-      "select": 355.16
+      "choice": 365.62,
+      "date": "2026-12-09",
+      "select": 355.21
      }
     ],
     "primals": [
      {
-      "choice": 729.18,
+      "choice": 726.78,
       "primal": "Rib",
-      "select": 656.99
+      "select": 668.21
      },
      {
-      "choice": 304.82,
+      "choice": 301.34,
       "primal": "Chuck",
-      "select": 315.33
+      "select": 308.98
      },
      {
-      "choice": 281.07,
+      "choice": 277.82,
       "primal": "Round",
-      "select": 282.86
+      "select": 279.66
      },
      {
-      "choice": 461.14,
+      "choice": 460.59,
       "primal": "Loin",
-      "select": 425.47
+      "select": 431.61
      },
      {
-      "choice": 273.98,
+      "choice": 274.97,
       "primal": "Brisket",
-      "select": 267.9
+      "select": 268.04
      },
      {
-      "choice": 211.33,
+      "choice": 211.72,
       "primal": "Plate",
-      "select": 211.33
+      "select": 211.72
      },
      {
-      "choice": 150.58,
+      "choice": 147.3,
       "primal": "Flank",
-      "select": 149.43
+      "select": 150.12
      }
     ],
-    "report_date": "2026-12-08",
-    "select": 355.16
+    "report_date": "2026-12-09",
+    "select": 355.21
    },
    "hogs": {
     "all": 74301700.0,
@@ -3219,7 +3219,7 @@
     "ref": "2026-09-01"
    }
   },
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
  },
  "publications": {
   "data": {
