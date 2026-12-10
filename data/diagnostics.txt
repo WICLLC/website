@@ -94,7 +94,7 @@
      WHEAT, WINTER - ACRES PLANTED | TOTAL | YEAR - JUN ACREAGE
      WHEAT, WINTER - ACRES PLANTED | TOTAL | YEAR - MAR ACREAGE
 [ESMIS] wasde releases -> HTTP 200
-[WASDE] https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.txt -> HTTP 200, 122379 chars
+[WASDE] https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.txt -> HTTP 200, 122379 chars
 [QS] {'commodity_desc': 'SOYBEANS', 'agg_level_desc': 'NATIONAL', 'freq_desc': 'MONTHLY', 'year__GE': '2024'} -> 253 rows; distinct short_desc|domain|period (105):
      SOYBEANS - CRUSHED, MEASURED IN TONS | TOTAL | APR
      SOYBEANS - CRUSHED, MEASURED IN TONS | TOTAL | AUG
@@ -911,7 +911,7 @@
 [WAOB] WASDE page -> HTTP 200
 [WAOB] 2026 WASDE dates: 12
 [WAOB] 2027 WASDE dates: 12
-[calendar] wasde upcoming: ['2026-12-10T11:00', '2027-01-12T11:00', '2027-02-10T11:00']
+[calendar] wasde upcoming: ['2027-01-12T11:00', '2027-02-10T11:00', '2027-03-10T11:00']
 [ESMIS] GraiStoc -> HTTP 200
 [calendar] GraiStoc upcoming: []
 [ESMIS] ProsPlan -> HTTP 200
