@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-10",
+   "checked": "2026-12-11",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -62,7 +62,7 @@
     }
    ]
   },
-  "updated": "2026-12-10"
+  "updated": "2026-12-11"
  },
  "cot": {
   "data": {
@@ -3220,6 +3220,8 @@
   "data": {
    "items": [
     {
+     "archive_url": "https://web.archive.org/web/20261211080654/https://wicllc.org/publications/2026-12-10-if-we-make-it-through-december.pdf",
+     "archived": "2026-12-11T02:07",
      "author": "Mitch Clodfelter",
      "cover": "2026-12-10-if-we-make-it-through-december.jpg",
      "date": "2026-12-10",
