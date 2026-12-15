@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-12",
+   "checked": "2026-12-15",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -62,7 +62,7 @@
     }
    ]
   },
-  "updated": "2026-12-12"
+  "updated": "2026-12-15"
  },
  "cot": {
   "data": {
@@ -546,7 +546,7 @@
     "ref": "2026-11-01"
    },
    "cutout": {
-    "choice": 364.11,
+    "choice": 366.79,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
@@ -3161,47 +3161,52 @@
       "choice": 364.11,
       "date": "2026-12-11",
       "select": 346.63
+     },
+     {
+      "choice": 366.79,
+      "date": "2026-12-14",
+      "select": 346.37
      }
     ],
     "primals": [
      {
-      "choice": 721.87,
+      "choice": 722.26,
       "primal": "Rib",
-      "select": 664.65
+      "select": 661.01
      },
      {
-      "choice": 304.34,
+      "choice": 308.02,
       "primal": "Chuck",
-      "select": 299.2
+      "select": 296.22
      },
      {
-      "choice": 273.79,
+      "choice": 276.32,
       "primal": "Round",
-      "select": 280.88
+      "select": 280.1
      },
      {
-      "choice": 454.45,
+      "choice": 457.64,
       "primal": "Loin",
-      "select": 403.56
+      "select": 410.48
      },
      {
-      "choice": 275.85,
+      "choice": 284.89,
       "primal": "Brisket",
-      "select": 270.2
+      "select": 272.23
      },
      {
-      "choice": 216.05,
+      "choice": 213.61,
       "primal": "Plate",
-      "select": 216.05
+      "select": 213.61
      },
      {
-      "choice": 147.78,
+      "choice": 148.73,
       "primal": "Flank",
-      "select": 150.32
+      "select": 144.55
      }
     ],
-    "report_date": "2026-12-11",
-    "select": 346.63
+    "report_date": "2026-12-14",
+    "select": 346.37
    },
    "hogs": {
     "all": 74301700.0,
@@ -3214,7 +3219,7 @@
     "ref": "2026-09-01"
    }
   },
-  "updated": "2026-12-12"
+  "updated": "2026-12-15"
  },
  "publications": {
   "data": {
