@@ -603,11 +603,11 @@ function cot(){
     cs.forEach(function(c){if(c.group===g)h+='<button class="chip" data-c="'+esc(c.slug)+'">'+esc(c.name)+'</button>';});
     h+='</div></div>';});
   h+='</div><figure class="cot-fig"><img id="cot-img" alt=""></figure>';
-  h+='<p class="note">Managed money net position is managed money long minus short contracts, from the CFTC Disaggregated Commitments of Traders report, futures only. Positions are as of Tuesday and released Friday afternoon; charts update automatically after each release. Shaded bands mark the 10th and 90th percentiles of the net position over the 10 years shown. Price is the weekly close of the nearby futures contract. Sources: CFTC (publicreporting.cftc.gov); price, Yahoo Finance.</p>';
+  h+='<p class="note">Managed money net position is managed money long minus short contracts, from the CFTC Disaggregated Commitments of Traders report, futures only. Positions are as of Monday (released Wednesday afternoon) and Wednesday (released Friday afternoon); prior to December 2026, reports were weekly (Tuesday, released Friday). Charts update automatically after each release. Shaded bands mark the time-weighted 10th and 90th percentiles of the net position over the 10 years shown. Price is the daily close of the nearby futures contract on each report date. Sources: CFTC (publicreporting.cftc.gov); price, Yahoo Finance.</p>';
   el.innerHTML=h;
   function show(slug){var c=cs.filter(function(x){return x.slug===slug;})[0]||cs[0],img=document.getElementById('cot-img');
-    img.src='cot/'+c.slug+'.png?v='+c.report_date;
-    img.alt=c.name+' futures: managed money net position vs weekly price, CFTC report of '+dISO(c.report_date);
+    img.src='cot/'+c.slug+'.png?v='+c.report_date+(c.chart_version?'-'+c.chart_version:'');
+    img.alt=c.name+' futures: managed money net position vs nearby futures price, CFTC report of '+dISO(c.report_date);
     el.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-c')===c.slug);});}
   el.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-c'));};});
   show(cs[0].slug);
@@ -630,7 +630,7 @@ function calendar(){
     h+=x.next?'<td class="hl">'+dDay(x.next)+'</td><td>'+tCT(x.next)+'</td>':'<td class="nd" colspan="2">Not yet posted by USDA</td>';
     h+='<td>'+(x.then?dISO(x.then.slice(0,10)):'—')+'</td><td>'+esc(x.r.tab)+'</td></tr>';});
   h+='<tr><td><b>Boxed Beef Cutout (LM_XB403)</b><span class="ag">USDA AMS</span></td><td colspan="3">Every business day, afternoon</td><td>Livestock &amp; Beef</td></tr>';
-  h+='<tr><td><b>Commitments of Traders</b><span class="ag">CFTC</span></td><td colspan="3">Weekly, Friday 2:30 PM CT (moves later in federal holiday weeks)</td><td>Commitments of Traders</td></tr>';
+  h+='<tr><td><b>Commitments of Traders</b><span class="ag">CFTC</span></td><td colspan="3">Twice weekly, Wednesday &amp; Friday 2:30 PM CT (shifts around federal holidays)</td><td>Commitments of Traders</td></tr>';
   h+='</tbody></table></div>';
   h+='<p class="note">Dates and times are USDA&rsquo;s posted schedule, shown in Central time, and can change. Reports USDA has not yet scheduled fill in automatically once posted. Sources: USDA Economics, Statistics and Market Information System (esmis.nal.usda.gov); WASDE release dates from the USDA World Agricultural Outlook Board WASDE page (usda.gov).</p>';
   el.innerHTML=h;

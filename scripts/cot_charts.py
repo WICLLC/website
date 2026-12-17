@@ -6,10 +6,11 @@ the site palette. Data and math are unchanged:
 
   COT   : CFTC Disaggregated COT, Futures Only (dataset 72hh-3qpy),
           Managed Money Long minus Managed Money Short = Net
-  Price : Yahoo Finance continuous front-month, weekly close, aligned to COT
-          report dates (nearest, 7-day tolerance)
+  Price : Yahoo Finance continuous front-month, daily close aligned to COT
+          report dates (prior trading day on holidays, 7-day tolerance)
   Range : rolling 10 years from today
-  Bands : 10th / 90th percentile of MM Net over the window
+  Bands : 10th / 90th percentile of MM Net over the window (time-weighted
+          across weekly and twice-weekly periods)
 
 Nothing is estimated. If a fetch fails, the chart is not redrawn.
 """
@@ -31,6 +32,7 @@ from dateutil.relativedelta import relativedelta
 from matplotlib import font_manager
 
 CFTC_URL = 'https://publicreporting.cftc.gov/resource/72hh-3qpy.json'
+CHART_VERSION = 2  # Bump when chart math or labels change to force redraws.
 
 # slug, name, symbol, CFTC code, Yahoo ticker, price unit, group, 52wk corr, watermark
 CONTRACTS = [
@@ -88,26 +90,60 @@ def fetch_cot(code, start, get=requests.get):
     if not rows:
         raise COTError(f'CFTC {code} returned no data')
     cot = pd.DataFrame(rows)
-    cot['date'] = pd.to_datetime(cot['report_date_as_yyyy_mm_dd'])
+    cot['date'] = pd.to_datetime(cot['report_date_as_yyyy_mm_dd']).dt.tz_localize(None).dt.normalize()
     cot['mm_long'] = pd.to_numeric(cot['m_money_positions_long_all'], errors='coerce')
     cot['mm_short'] = pd.to_numeric(cot['m_money_positions_short_all'], errors='coerce')
     cot = cot.dropna(subset=['mm_long', 'mm_short'])
     cot['mm_net'] = cot['mm_long'] - cot['mm_short']
-    return cot[['date', 'mm_long', 'mm_short', 'mm_net']].sort_values('date').reset_index(drop=True)
+    return (cot[['date', 'mm_long', 'mm_short', 'mm_net']]
+            .sort_values('date')
+            .drop_duplicates(subset=['date'], keep='last')
+            .reset_index(drop=True))
 
 
 def fetch_prices(ticker, d0, d1):
     raw = yf.download(ticker, start=(d0 - pd.Timedelta(days=14)).strftime('%Y-%m-%d'),
                       end=(d1 + pd.Timedelta(days=14)).strftime('%Y-%m-%d'),
-                      interval='1wk', auto_adjust=True, progress=False)
+                      interval='1d', auto_adjust=True, progress=False)
     if raw is None or raw.empty:
         raise COTError(f'Yahoo Finance returned no data for {ticker}')
     if isinstance(raw.columns, pd.MultiIndex):
         raw.columns = raw.columns.get_level_values(0)
     prices = raw[['Close']].copy()
-    prices.index = pd.to_datetime(prices.index)
+    prices.index = pd.to_datetime(prices.index).tz_localize(None).normalize()
     prices.columns = ['price']
-    return prices.dropna()
+    prices = prices.dropna()
+    return prices[~prices.index.duplicated(keep='last')].sort_index()
+
+
+def _time_weights(dates):
+    """Calendar-day span represented by each report so weekly (7d) and
+    twice-weekly (~3.5d) periods carry equal weight per year."""
+    days = (dates - dates.iloc[0]).dt.days.to_numpy(dtype=float)
+    if len(days) == 1:
+        return np.ones(1, dtype=float)
+    w = np.empty_like(days)
+    w[0] = days[1] - days[0]
+    w[-1] = days[-1] - days[-2]
+    if len(days) > 2:
+        w[1:-1] = 0.5 * (days[2:] - days[:-2])
+    return np.clip(w, 1.0, 14.0)
+
+
+def _weighted_percentile(values, weights, q):
+    order = np.argsort(values)
+    v, w = values[order], weights[order]
+    cdf = (np.cumsum(w) - 0.5 * w) / np.sum(w)
+    return float(np.interp(q / 100.0, cdf, v))
+
+
+def _weighted_corr(x, y, w):
+    w_sum = np.sum(w)
+    mx = np.sum(w * x) / w_sum
+    my = np.sum(w * y) / w_sum
+    dx, dy = x - mx, y - my
+    denom = np.sqrt(np.sum(w * dx * dx) * np.sum(w * dy * dy))
+    return float(np.sum(w * dx * dy) / denom) if denom > 0 else float('nan')
 
 
 def build_chart(contract, out_dir, get=requests.get, log=print):
@@ -119,19 +155,28 @@ def build_chart(contract, out_dir, get=requests.get, log=print):
 
     cot = cot.set_index('date')
     prices.index.name = 'date'
-    cot['price'] = prices['price'].reindex(cot.index, method='nearest', tolerance=pd.Timedelta('7d'))
+    cot['price'] = prices['price'].reindex(cot.index, method='ffill', tolerance=pd.Timedelta('7d'))
     missing = int(cot['price'].isna().sum())
     if missing:
         log(f'      {sym}: {missing} COT dates had no price within 7 days (dropped)')
     cot = cot.dropna(subset=['price']).reset_index()
     if len(cot) < 104:
-        raise COTError(f'{sym}: only {len(cot)} aligned weeks')
+        raise COTError(f'{sym}: only {len(cot)} aligned reports')
 
-    roll_corr = cot['mm_net'].rolling(52).corr(cot['price']).iloc[-1] if use_corr else None
+    weights = _time_weights(cot['date'])
+    if use_corr:
+        win = (cot['date'] > cot['date'].iloc[-1] - pd.Timedelta(days=365)).to_numpy()
+        roll_corr = _weighted_corr(cot.loc[win, 'mm_net'].to_numpy(),
+                                   cot.loc[win, 'price'].to_numpy(),
+                                   weights[win])
+    else:
+        roll_corr = None
     net = cot['mm_net']
-    p10, p90 = np.percentile(net, 10), np.percentile(net, 90)
+    net_vals = net.to_numpy()
+    p10 = _weighted_percentile(net_vals, weights, 10)
+    p90 = _weighted_percentile(net_vals, weights, 90)
     current = net.iloc[-1]
-    pct = (net <= current).mean() * 100
+    pct = float(np.sum(weights[net_vals <= current]) / np.sum(weights) * 100)
     flag = 'EXTREME LONG' if current >= p90 else 'EXTREME SHORT' if current <= p10 else 'Normal range'
     latest = cot.iloc[-1]
 
@@ -175,7 +220,7 @@ def build_chart(contract, out_dir, get=requests.get, log=print):
     ax_price.xaxis.set_minor_locator(mdates.MonthLocator(bymonth=[4, 7, 10]))
     ax_price.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
     ax_price.tick_params(axis='x', labelsize=9, colors=GREY)
-    ax_price.set_xlabel('COT Report Date  (positions as of Tuesday, released the following Friday)',
+    ax_price.set_xlabel('COT Report Date  (positions as of Mon & Wed, released Wed & Fri; weekly Tue/Fri prior to Dec 2026)',
                         fontsize=9, color=DIM)
 
     ax_price.legend(
@@ -199,10 +244,10 @@ def build_chart(contract, out_dir, get=requests.get, log=print):
                   bbox=dict(boxstyle='round,pad=0.5', facecolor=PAPER_2, edgecolor=RULE, alpha=0.97))
 
     d0 = cot['date'].iloc[0].strftime('%b %Y')
-    fig.text(0.50, 0.955, f'{name} Futures ({sym}) — Managed Money Net Position vs Weekly Price',
+    fig.text(0.50, 0.955, f'{name} Futures ({sym}) — Managed Money Net Position vs Nearby Futures Price',
              ha='center', fontsize=14, fontweight='semibold', color=INK)
     fig.text(0.50, 0.933,
-             f'CFTC Disaggregated COT, Futures Only  |  Managed Money Category  |  Weekly  |  {d0} - {report_date}',
+             f'CFTC Disaggregated COT, Futures Only  |  Managed Money Category  |  Twice Weekly  |  {d0} - {report_date}',
              ha='center', fontsize=9, color=DIM)
     fig.text(0.01, 0.008, f'COT Source: CFTC publicreporting.cftc.gov  |  Price Source: Yahoo Finance ({ticker})',
              ha='left', fontsize=7.5, color=DIM)
@@ -225,7 +270,7 @@ def build_chart(contract, out_dir, get=requests.get, log=print):
         'slug': slug, 'name': name, 'symbol': sym, 'group': group,
         'report_date': latest['date'].strftime('%Y-%m-%d'),
         'mm_long': int(latest['mm_long']), 'mm_short': int(latest['mm_short']), 'mm_net': int(current),
-        'percentile': round(float(pct), 1), 'flag': flag, 'weeks': len(cot),
+        'percentile': round(float(pct), 1), 'flag': flag, 'reports': len(cot), 'chart_version': CHART_VERSION,
     }
 
 

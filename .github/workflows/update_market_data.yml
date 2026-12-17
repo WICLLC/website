@@ -3,7 +3,7 @@
 # Timed to release times (Central): 11:00 AM USDA noon-ET reports (WASDE,
 # Crop Production, Grain Stocks, Acreage, Prospective Plantings); 2:00 PM NASS
 # 3 PM-ET reports (Cattle on Feed, Hogs & Pigs, Fats & Oils); ~2:45 PM AMS
-# afternoon boxed beef; Friday 2:30 PM CFTC COT.
+# afternoon boxed beef; Wednesday & Friday 2:30 PM CFTC COT.
 # First try is ~15 min after release (past the traffic spike, before most
 # people go looking), a retry ~50 min after, and an evening catch-all.
 # GitHub cron is UTC and doesn't follow daylight saving, so each time is listed

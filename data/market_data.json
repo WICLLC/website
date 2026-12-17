@@ -68,6 +68,7 @@
   "data": {
    "contracts": [
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
      "mm_long": 203637,
@@ -76,11 +77,12 @@
      "name": "Corn",
      "percentile": 20.9,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "corn",
-     "symbol": "ZC",
-     "weeks": 522
+     "symbol": "ZC"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
      "mm_long": 171299,
@@ -89,11 +91,12 @@
      "name": "Soybean",
      "percentile": 77.8,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "soybeans",
-     "symbol": "ZS",
-     "weeks": 522
+     "symbol": "ZS"
     },
     {
+     "chart_version": 2,
      "flag": "EXTREME LONG",
      "group": "Grains & Oilseeds",
      "mm_long": 155658,
@@ -102,11 +105,12 @@
      "name": "Soybean Meal",
      "percentile": 96.4,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "soymeal",
-     "symbol": "ZM",
-     "weeks": 522
+     "symbol": "ZM"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
      "mm_long": 90958,
@@ -115,11 +119,12 @@
      "name": "Soybean Oil",
      "percentile": 36.0,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "soyoil",
-     "symbol": "ZL",
-     "weeks": 522
+     "symbol": "ZL"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
      "mm_long": 111787,
@@ -128,24 +133,26 @@
      "name": "Chicago Wheat",
      "percentile": 27.0,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "chicago_wheat",
-     "symbol": "ZW",
-     "weeks": 522
+     "symbol": "ZW"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Livestock",
      "mm_long": 66932,
      "mm_net": 35519,
      "mm_short": 31413,
      "name": "Live Cattle",
-     "percentile": 18.8,
+     "percentile": 18.7,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "live_cattle",
-     "symbol": "LE",
-     "weeks": 522
+     "symbol": "LE"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Livestock",
      "mm_long": 15217,
@@ -154,11 +161,12 @@
      "name": "Feeder Cattle",
      "percentile": 58.0,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "feeder_cattle",
-     "symbol": "GF",
-     "weeks": 522
+     "symbol": "GF"
     },
     {
+     "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Livestock",
      "mm_long": 58247,
@@ -167,11 +175,12 @@
      "name": "Lean Hog",
      "percentile": 1.1,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "lean_hogs",
-     "symbol": "HE",
-     "weeks": 522
+     "symbol": "HE"
     },
     {
+     "chart_version": 2,
      "flag": "EXTREME LONG",
      "group": "Softs & Energy",
      "mm_long": 97122,
@@ -180,11 +189,12 @@
      "name": "Cotton",
      "percentile": 90.8,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "cotton",
-     "symbol": "CT",
-     "weeks": 522
+     "symbol": "CT"
     },
     {
+     "chart_version": 2,
      "flag": "Normal range",
      "group": "Softs & Energy",
      "mm_long": 215030,
@@ -193,11 +203,12 @@
      "name": "Sugar No. 11",
      "percentile": 66.1,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "sugar",
-     "symbol": "SB",
-     "weeks": 522
+     "symbol": "SB"
     },
     {
+     "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Softs & Energy",
      "mm_long": 140312,
@@ -206,11 +217,12 @@
      "name": "WTI Crude Oil",
      "percentile": 1.7,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "crude_oil",
-     "symbol": "CL",
-     "weeks": 522
+     "symbol": "CL"
     },
     {
+     "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Softs & Energy",
      "mm_long": 148320,
@@ -219,9 +231,9 @@
      "name": "Natural Gas",
      "percentile": 2.5,
      "report_date": "2026-12-14",
+     "reports": 522,
      "slug": "natural_gas",
-     "symbol": "NG",
-     "weeks": 522
+     "symbol": "NG"
     }
    ]
   },

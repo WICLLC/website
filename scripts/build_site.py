@@ -10,7 +10,7 @@ Every number on the page comes from these sources. Nothing is typed in by hand.
   Soybean Crush           USDA NASS Quick Stats API      (Fats & Oils data)
   Livestock               USDA NASS Quick Stats API + USDA AMS LMR Datamart LM_XB403
   Commitments of Traders  CFTC Disaggregated COT, Futures Only (managed money)
-                          + Yahoo Finance weekly front-month price (charts in cot/)
+                          + Yahoo Finance daily front-month price (charts in cot/)
   Report Calendar         USDA ESMIS publication API (upcoming release dates)
                           + USDA WAOB WASDE page (WASDE release dates)
   Publications            publications/*.pdf (our own articles; covers in publications/covers/)
@@ -729,7 +729,9 @@ def build_cot(previous):
         try:
             latest = cot_charts.latest_report_date(code, get=get)
             diag(f'[CFTC] {sym} latest report {latest}')
-            if old and old.get('report_date') == latest and os.path.exists(os.path.join(COT_DIR, f'{slug}.png')):
+            if (old and old.get('report_date') == latest
+                    and old.get('chart_version') == cot_charts.CHART_VERSION
+                    and os.path.exists(os.path.join(COT_DIR, f'{slug}.png'))):
                 out.append(old)
                 continue
             stats = cot_charts.build_chart(contract, COT_DIR, get=get, log=log)
