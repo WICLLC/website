@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -62,7 +62,7 @@
     }
    ]
   },
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
  },
  "cot": {
   "data": {
@@ -3232,6 +3232,16 @@
   "data": {
    "items": [
     {
+     "author": "Mitch Clodfelter",
+     "cover": "2026-12-18-grind-lower.jpg",
+     "date": "2026-12-18",
+     "excerpt": "Happy Friday. I was at the county Farm Bureau meeting last night and when it came time for the update from the \u2018marketing committee\u2019 the committee chair asked the room to \u201cRaise your hands if you think the USDA report in January will be helpful (bullish)\u201d\u2026. I\u2026",
+     "file": "2026-12-18-grind-lower.pdf",
+     "pages": 12,
+     "subtitle": "Weekly Note 12.18.26",
+     "title": "Grind Lower"
+    },
+    {
      "archive_url": "https://web.archive.org/web/20261211080654/https://wicllc.org/publications/2026-12-10-if-we-make-it-through-december.pdf",
      "archived": "2026-12-11T02:07",
      "author": "Mitch Clodfelter",
@@ -3353,7 +3363,7 @@
     }
    ]
   },
-  "updated": "2026-12-11"
+  "updated": "2026-12-18"
  },
  "wasde": {
   "data": {
