@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -54,13 +54,11 @@
      "id": "HogsPigs",
      "name": "Quarterly Hogs and Pigs",
      "tab": "Livestock & Beef",
-     "upcoming": [
-      "2026-12-23T14:00"
-     ]
+     "upcoming": []
     }
    ]
   },
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
  },
  "cot": {
   "data": {
@@ -69,12 +67,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
-     "mm_long": 199841,
-     "mm_net": -186190,
-     "mm_short": 386031,
+     "mm_long": 203000,
+     "mm_net": -205852,
+     "mm_short": 408852,
      "name": "Corn",
-     "percentile": 14.0,
-     "report_date": "2026-12-16",
+     "percentile": 10.7,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "corn",
      "symbol": "ZC"
@@ -83,12 +81,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
-     "mm_long": 166299,
-     "mm_net": 124382,
-     "mm_short": 41917,
+     "mm_long": 172387,
+     "mm_net": 137823,
+     "mm_short": 34564,
      "name": "Soybean",
-     "percentile": 73.8,
-     "report_date": "2026-12-16",
+     "percentile": 77.7,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "soybeans",
      "symbol": "ZS"
@@ -97,12 +95,12 @@
      "chart_version": 2,
      "flag": "EXTREME LONG",
      "group": "Grains & Oilseeds",
-     "mm_long": 145016,
-     "mm_net": 123914,
-     "mm_short": 21102,
+     "mm_long": 143791,
+     "mm_net": 123777,
+     "mm_short": 20014,
      "name": "Soybean Meal",
-     "percentile": 94.0,
-     "report_date": "2026-12-16",
+     "percentile": 93.9,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "soymeal",
      "symbol": "ZM"
@@ -111,12 +109,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
-     "mm_long": 86810,
-     "mm_net": -3133,
-     "mm_short": 89943,
+     "mm_long": 83762,
+     "mm_net": -2478,
+     "mm_short": 86240,
      "name": "Soybean Oil",
-     "percentile": 33.0,
-     "report_date": "2026-12-16",
+     "percentile": 33.4,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "soyoil",
      "symbol": "ZL"
@@ -125,12 +123,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Grains & Oilseeds",
-     "mm_long": 109175,
-     "mm_net": -81465,
-     "mm_short": 190640,
+     "mm_long": 108249,
+     "mm_net": -78648,
+     "mm_short": 186897,
      "name": "Chicago Wheat",
-     "percentile": 23.2,
-     "report_date": "2026-12-16",
+     "percentile": 24.6,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "chicago_wheat",
      "symbol": "ZW"
@@ -139,12 +137,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Livestock",
-     "mm_long": 65072,
-     "mm_net": 31711,
-     "mm_short": 33361,
+     "mm_long": 64115,
+     "mm_net": 30966,
+     "mm_short": 33149,
      "name": "Live Cattle",
-     "percentile": 15.4,
-     "report_date": "2026-12-16",
+     "percentile": 14.9,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "live_cattle",
      "symbol": "LE"
@@ -153,12 +151,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Livestock",
-     "mm_long": 13963,
-     "mm_net": 5819,
-     "mm_short": 8144,
+     "mm_long": 13059,
+     "mm_net": 6442,
+     "mm_short": 6617,
      "name": "Feeder Cattle",
-     "percentile": 54.7,
-     "report_date": "2026-12-16",
+     "percentile": 56.4,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "feeder_cattle",
      "symbol": "GF"
@@ -167,12 +165,12 @@
      "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Livestock",
-     "mm_long": 61435,
-     "mm_net": -58631,
-     "mm_short": 120066,
+     "mm_long": 63164,
+     "mm_net": -57061,
+     "mm_short": 120225,
      "name": "Lean Hog",
-     "percentile": 1.3,
-     "report_date": "2026-12-16",
+     "percentile": 1.5,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "lean_hogs",
      "symbol": "HE"
@@ -181,12 +179,12 @@
      "chart_version": 2,
      "flag": "EXTREME LONG",
      "group": "Softs & Energy",
-     "mm_long": 99004,
-     "mm_net": 87013,
-     "mm_short": 11991,
+     "mm_long": 95426,
+     "mm_net": 86185,
+     "mm_short": 9241,
      "name": "Cotton",
-     "percentile": 91.4,
-     "report_date": "2026-12-16",
+     "percentile": 91.1,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "cotton",
      "symbol": "CT"
@@ -195,12 +193,12 @@
      "chart_version": 2,
      "flag": "Normal range",
      "group": "Softs & Energy",
-     "mm_long": 210975,
-     "mm_net": 126581,
-     "mm_short": 84394,
+     "mm_long": 215467,
+     "mm_net": 128215,
+     "mm_short": 87252,
      "name": "Sugar No. 11",
-     "percentile": 65.6,
-     "report_date": "2026-12-16",
+     "percentile": 65.8,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "sugar",
      "symbol": "SB"
@@ -209,12 +207,12 @@
      "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Softs & Energy",
-     "mm_long": 142987,
-     "mm_net": -645,
-     "mm_short": 143632,
+     "mm_long": 150200,
+     "mm_net": 9680,
+     "mm_short": 140520,
      "name": "WTI Crude Oil",
-     "percentile": 1.9,
-     "report_date": "2026-12-16",
+     "percentile": 2.6,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "crude_oil",
      "symbol": "CL"
@@ -223,19 +221,19 @@
      "chart_version": 2,
      "flag": "EXTREME SHORT",
      "group": "Softs & Energy",
-     "mm_long": 148662,
-     "mm_net": -238685,
-     "mm_short": 387347,
+     "mm_long": 156456,
+     "mm_net": -211586,
+     "mm_short": 368042,
      "name": "Natural Gas",
-     "percentile": 3.4,
-     "report_date": "2026-12-16",
+     "percentile": 4.9,
+     "report_date": "2026-12-21",
      "reports": 523,
      "slug": "natural_gas",
      "symbol": "NG"
     }
    ]
   },
-  "updated": "2026-12-18"
+  "updated": "2026-12-23"
  },
  "crush": {
   "data": {
@@ -556,7 +554,7 @@
     "ref": "2026-12-01"
    },
    "cutout": {
-    "choice": 363.49,
+    "choice": 360.81,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
@@ -3173,63 +3171,63 @@
       "select": 348.92
      },
      {
-      "choice": 363.49,
-      "date": "2026-12-22",
-      "select": 354.8
+      "choice": 360.81,
+      "date": "2026-12-23",
+      "select": 350.96
      }
     ],
     "primals": [
      {
-      "choice": 670.35,
+      "choice": 656.72,
       "primal": "Rib",
-      "select": 647.81
+      "select": 646.74
      },
      {
-      "choice": 312.07,
+      "choice": 313.28,
       "primal": "Chuck",
-      "select": 318.51
+      "select": 309.54
      },
      {
-      "choice": 277.62,
+      "choice": 279.32,
       "primal": "Round",
-      "select": 284.56
+      "select": 283.27
      },
      {
-      "choice": 458.73,
+      "choice": 451.28,
       "primal": "Loin",
-      "select": 418.26
+      "select": 417.01
      },
      {
-      "choice": 295.11,
+      "choice": 299.63,
       "primal": "Brisket",
-      "select": 278.75
+      "select": 277.83
      },
      {
-      "choice": 216.05,
+      "choice": 210.32,
       "primal": "Plate",
-      "select": 216.05
+      "select": 210.32
      },
      {
-      "choice": 155.17,
+      "choice": 152.24,
       "primal": "Flank",
-      "select": 150.35
+      "select": 148.63
      }
     ],
-    "report_date": "2026-12-22",
-    "select": 354.8
+    "report_date": "2026-12-23",
+    "select": 350.96
    },
    "hogs": {
-    "all": 74301700.0,
-    "all_prior_year": 75438400.0,
-    "breeding": 5874700.0,
-    "breeding_prior_year": 5936300.0,
-    "loaded": "2026-09-24",
-    "market": 68427000.0,
-    "market_prior_year": 69502100.0,
-    "ref": "2026-09-01"
+    "all": 75797000.0,
+    "all_prior_year": 75345000.0,
+    "breeding": 5923000.0,
+    "breeding_prior_year": 5903000.0,
+    "loaded": "2026-12-23",
+    "market": 69874000.0,
+    "market_prior_year": 69442000.0,
+    "ref": "2026-12-01"
    }
   },
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
  },
  "publications": {
   "data": {
