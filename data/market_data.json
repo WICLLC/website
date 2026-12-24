@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -58,7 +58,7 @@
     }
    ]
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  },
  "cot": {
   "data": {
@@ -554,17 +554,12 @@
     "ref": "2026-12-01"
    },
    "cutout": {
-    "choice": 360.81,
+    "choice": 361.92,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
     ],
     "history": [
-     {
-      "choice": 198.27,
-      "date": "2016-12-23",
-      "select": 187.44
-     },
      {
       "choice": 203.33,
       "date": "2016-12-30",
@@ -3171,50 +3166,50 @@
       "select": 348.92
      },
      {
-      "choice": 360.81,
-      "date": "2026-12-23",
-      "select": 350.96
+      "choice": 361.92,
+      "date": "2026-12-24",
+      "select": 349.18
      }
     ],
     "primals": [
      {
-      "choice": 656.72,
+      "choice": 681.68,
       "primal": "Rib",
-      "select": 646.74
+      "select": 644.0
      },
      {
-      "choice": 313.28,
+      "choice": 308.15,
       "primal": "Chuck",
-      "select": 309.54
+      "select": 306.24
      },
      {
-      "choice": 279.32,
+      "choice": 282.47,
       "primal": "Round",
-      "select": 283.27
+      "select": 285.42
      },
      {
-      "choice": 451.28,
+      "choice": 449.16,
       "primal": "Loin",
-      "select": 417.01
+      "select": 412.8
      },
      {
-      "choice": 299.63,
+      "choice": 293.85,
       "primal": "Brisket",
-      "select": 277.83
+      "select": 277.16
      },
      {
-      "choice": 210.32,
+      "choice": 210.19,
       "primal": "Plate",
-      "select": 210.32
+      "select": 210.19
      },
      {
-      "choice": 152.24,
+      "choice": 146.97,
       "primal": "Flank",
-      "select": 148.63
+      "select": 147.56
      }
     ],
-    "report_date": "2026-12-23",
-    "select": 350.96
+    "report_date": "2026-12-24",
+    "select": 349.18
    },
    "hogs": {
     "all": 75797000.0,
@@ -3227,7 +3222,7 @@
     "ref": "2026-12-01"
    }
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  },
  "publications": {
   "data": {
