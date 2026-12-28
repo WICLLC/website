@@ -201,13 +201,47 @@
      SOYBEANS, PRIOR TO CLOSING THE DAY OF GRAIN STOCKS REPORT - PRICE RECEIVED PRIOR TO CLOSING, MEASURED IN CENTS / BU | TOTAL | JUN
      SOYBEANS, PRIOR TO CLOSING THE DAY OF GRAIN STOCKS REPORT - PRICE RECEIVED PRIOR TO CLOSING, MEASURED IN CENTS / BU | TOTAL | MAR
      SOYBEANS, PRIOR TO CLOSING THE DAY OF GRAIN STOCKS REPORT - PRICE RECEIVED PRIOR TO CLOSING, MEASURED IN CENTS / BU | TOTAL | SEP
+[FGIS] CY2025.csv -> HTTP 200, 11781707 bytes
+[FGIS] CY2026.csv -> HTTP 200, 12425452 bytes
+[FGIS] WA_GR101 -> HTTP 200
+[FAS] datareleasedates -> 44 commodities
+[FAS] corn (401) MY 2027 -> 648 rows
+[FAS] corn (401) MY 2026 -> 2542 rows
+[FAS] soybeans (801) MY 2027 -> 635 rows
+[FAS] soybeans (801) MY 2026 -> 2303 rows
+[FAS] wheat (107) MY 2027 -> 1263 rows
+[FAS] wheat (107) MY 2026 -> 2869 rows
+[FAS] soymeal (901) MY 2027 -> 531 rows
+[FAS] soymeal (901) MY 2026 -> 2823 rows
+[FAS] soyoil (902) MY 2027 -> 140 rows
+[FAS] soyoil (902) MY 2026 -> 1299 rows
+[FAS] corn (401) MY 2025 -> 2518 rows
+[FAS] corn (401) MY 2024 -> 1944 rows
+[FAS] corn (401) MY 2023 -> 1931 rows
+[FAS] corn (401) MY 2022 -> 2060 rows
+[FAS] soybeans (801) MY 2025 -> 2637 rows
+[FAS] soybeans (801) MY 2024 -> 2251 rows
+[FAS] soybeans (801) MY 2023 -> 2417 rows
+[FAS] soybeans (801) MY 2022 -> 2514 rows
+[FAS] wheat (107) MY 2025 -> 2471 rows
+[FAS] wheat (107) MY 2024 -> 2697 rows
+[FAS] wheat (107) MY 2023 -> 2533 rows
+[FAS] wheat (107) MY 2022 -> 2221 rows
+[FAS] soymeal (901) MY 2025 -> 2910 rows
+[FAS] soymeal (901) MY 2024 -> 3021 rows
+[FAS] soymeal (901) MY 2023 -> 3070 rows
+[FAS] soymeal (901) MY 2022 -> 3222 rows
+[FAS] soyoil (902) MY 2025 -> 1622 rows
+[FAS] soyoil (902) MY 2024 -> 905 rows
+[FAS] soyoil (902) MY 2023 -> 1023 rows
+[FAS] soyoil (902) MY 2022 -> 1506 rows
 [AMS] Current Cutout Values  -> HTTP 200
 [AMS] Current Cutout Values keys: ['choice_600_900_current', 'market_location_city', 'market_location_name', 'market_location_state', 'market_type', 'market_type_category', 'narrative', 'office_city', 'office_code', 'office_name', 'office_state', 'published_date', 'report_date', 'report_title', 'select_600_900_current', 'slug_id', 'slug_name', 'trend']
 [AMS] Composite Primal Values  -> HTTP 200
 [AMS] Composite Primal Values keys: ['choice_600_900', 'market_location_city', 'market_location_name', 'market_location_state', 'market_type', 'market_type_category', 'narrative', 'office_city', 'office_code', 'office_name', 'office_state', 'primal_desc', 'published_date', 'report_date', 'report_title', 'select_600_900', 'slug_id', 'slug_name', 'trend']
-[AMS] Current Cutout Values {'q': 'report_date=12/24/2016:12/24/2026'} -> HTTP 200
+[AMS] Current Cutout Values {'q': 'report_date=12/28/2016:12/28/2026'} -> HTTP 200
 [AMS] Current Cutout Values keys: ['choice_600_900_current', 'market_location_city', 'market_location_name', 'market_location_state', 'market_type', 'market_type_category', 'narrative', 'office_city', 'office_code', 'office_name', 'office_state', 'published_date', 'report_date', 'report_title', 'select_600_900_current', 'slug_id', 'slug_name', 'trend']
-[AMS] cutout history: 522 weeks from 2016-12-30
+[AMS] cutout history: 523 weeks from 2016-12-30
 [QS] {'commodity_desc': 'CATTLE', 'agg_level_desc': 'NATIONAL', 'source_desc': 'SURVEY', 'year__GE': '2024'} -> 4500 rows; distinct short_desc|domain|period (1551):
      CATTLE - CALF CROP, MEASURED IN HEAD | TOTAL | JAN THRU JUN
      CATTLE - CALF CROP, MEASURED IN HEAD | TOTAL | JUL THRU DEC
