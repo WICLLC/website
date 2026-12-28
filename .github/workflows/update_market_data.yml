@@ -1,6 +1,8 @@
 # Updates index.html from official USDA and CFTC sources.
 #
-# Timed to release times (Central): 11:00 AM USDA noon-ET reports (WASDE,
+# Timed to release times (Central): Thursday 7:30 AM USDA FAS Export Sales
+# (Friday after holidays); Monday 10:00 AM USDA AMS/FGIS Export Inspections
+# (Tuesday after holidays); 11:00 AM USDA noon-ET reports (WASDE,
 # Crop Production, Grain Stocks, Acreage, Prospective Plantings); 2:00 PM NASS
 # 3 PM-ET reports (Cattle on Feed, Hogs & Pigs, Fats & Oils); ~2:45 PM AMS
 # afternoon boxed beef; Wednesday & Friday 2:30 PM CFTC COT.
@@ -29,6 +31,11 @@ name: Update market data
 
 on:
   schedule:
+    # FAS Export Sales (Thu 7:30a CT, Fri after holidays). CDT: 7:45a/8:20a   CST: 7:45a/8:20a
+    - cron: '45 12,13 * * 4,5'
+    - cron: '20 13,14 * * 4,5'
+    # FGIS Export Inspections (Mon 10:00a CT, Tue after holidays; CST covered by 16:xx below). CDT: 10:15a/10:50a
+    - cron: '15,50 15 * * 1,2'
     # CDT: 11:15a 12:15p  2:15p  3:15p  4:15p   CST: 10:15a 11:15a  1:15p  2:15p  3:15p
     - cron: '15 16,17,19,20,21 * * 1-5'
     # CDT: 11:50a 12:50p  2:50p  3:50p         CST: 10:50a 11:50a  1:50p  2:50p
@@ -74,6 +81,7 @@ jobs:
         continue-on-error: true
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
+          FAS_API_KEY: ${{ secrets.FAS_API_KEY }}
           WIC_ARCHIVE: '1'
         run: python scripts/build_site.py
 

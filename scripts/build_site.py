@@ -8,6 +8,9 @@ Every number on the page comes from these sources. Nothing is typed in by hand.
   WASDE                   USDA WAOB wasdeMMYY.txt         (no key; from ESMIS,
                           www.usda.gov as fallback)
   Soybean Crush           USDA NASS Quick Stats API      (Fats & Oils data)
+  Exports                 USDA AMS / FGIS Export Inspections CSVs (no key)
+                          + USDA FAS Export Sales API    (needs FAS_API_KEY)
+                          + pace vs. WASDE export forecasts
   Livestock               USDA NASS Quick Stats API + USDA AMS LMR Datamart LM_XB403
   Commitments of Traders  CFTC Disaggregated COT, Futures Only (managed money)
                           + Yahoo Finance daily front-month price (charts in cot/)
@@ -23,8 +26,8 @@ Fail-closed rules
 
 Run locally:
   pip install -r requirements.txt
-  macOS/Linux:  export NASS_API_KEY=yourkey
-  Windows PS:   $env:NASS_API_KEY="yourkey"
+  macOS/Linux:  export NASS_API_KEY=yourkey FAS_API_KEY=yourfaskey
+  Windows PS:   $env:NASS_API_KEY="yourkey"; $env:FAS_API_KEY="yourfaskey"
   python scripts/build_site.py
 """
 
@@ -43,6 +46,7 @@ import requests
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA_DIR = os.path.join(ROOT, 'data')
 DATA_FILE = os.path.join(DATA_DIR, 'market_data.json')
+EXPORTS_CACHE = os.path.join(DATA_DIR, 'exports_cache.json')
 DIAG_FILE = os.path.join(DATA_DIR, 'diagnostics.txt')
 TEMPLATE = os.path.join(ROOT, 'site', 'template.html')
 OUTPUT = os.path.join(ROOT, 'index.html')
@@ -924,13 +928,14 @@ def main():
     if os.path.exists(DATA_FILE):
         with open(DATA_FILE, encoding='utf-8') as f:
             previous = json.load(f)
-    data = {k: previous.get(k) for k in ['grain', 'wasde', 'crush', 'livestock', 'cot', 'calendar', 'publications']}
+    data = {k: previous.get(k) for k in ['grain', 'wasde', 'crush', 'exports', 'livestock', 'cot', 'calendar', 'publications']}
     failed = []
 
     builders = [
         ('grain', 'Grain Stocks & Acreage', lambda: build_grain()),
         ('wasde', 'WASDE', lambda: build_wasde()),
         ('crush', 'Soybean Crush', lambda: build_crush()),
+        ('exports', 'Exports (Inspections & Sales)', None),
         ('livestock', 'Livestock & Meat', None),
         ('cot', 'Commitments of Traders', None),
         ('calendar', 'Report Calendar', None),
@@ -939,7 +944,15 @@ def main():
     for key, label, fn in builders:
         log(f'- {label}')
         try:
-            if key == 'livestock':
+            if key == 'exports':
+                import exports_data
+                section, errs = exports_data.build_exports(
+                    (previous.get('exports') or {}).get('data'),
+                    (data.get('wasde') or {}).get('data'),
+                    EXPORTS_CACHE, get=get, diag=diag, log=log,
+                )
+                failed += [f'Exports {e}' for e in errs]
+            elif key == 'livestock':
                 section, errs = build_livestock((previous.get('livestock') or {}).get('data'))
                 failed += [f'Livestock {e}' for e in errs]
             elif key == 'cot':

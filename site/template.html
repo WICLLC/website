@@ -224,7 +224,7 @@ section{border-bottom:1px solid var(--rule);}
 .mk-head h2{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.3px;}
 .mk-head p{color:var(--grey);max-width:44em;}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);overflow-x:auto;}
-.tab{font:inherit;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;padding:12px 18px 10px;color:var(--grey);cursor:pointer;white-space:nowrap;}
+.tab{font:inherit;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px 10px;color:var(--grey);cursor:pointer;white-space:nowrap;}
 .tab:first-child{padding-left:0;}
 .tab:hover{color:var(--ink);}
 .tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--sage);}
@@ -259,6 +259,14 @@ table.cal td.nd{color:var(--dim);font-style:italic;}
 .chip{font:inherit;font-size:13px;background:none;border:1px solid var(--rule);padding:5px 12px;cursor:pointer;color:var(--grey);}
 .chip.on{border-color:var(--ink);color:var(--ink);font-weight:500;}
 .chart{position:relative;height:260px;margin-top:20px;}
+.chart.tall{height:310px;}
+.ex-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:28px 0 16px;}
+.ex-bar .chips{margin-bottom:0;}
+.ex-sub{display:block;font-size:12px;color:var(--dim);font-weight:400;}
+table.t tr.ex-row{cursor:pointer;}
+table.t tr.ex-row:hover td{background:rgba(112,144,112,.08);}
+table.t tr.ex-row.on td{background:rgba(112,144,112,.14);}
+table.t tr.ex-row.on td:first-child{font-weight:600;box-shadow:inset 3px 0 0 var(--sage);padding-left:8px;}
 .note{font-size:12.5px;color:var(--dim);margin-top:14px;max-width:62em;}
 .cot-groups{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:20px;}
 .cot-groups .g{font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
@@ -359,6 +367,7 @@ table.cal td.nd{color:var(--dim);font-style:italic;}
       <button class="tab on" data-tab="grain" role="tab">Grain Stocks &amp; Acreage</button>
       <button class="tab" data-tab="wasde" role="tab">WASDE Supply &amp; Demand</button>
       <button class="tab" data-tab="crush" role="tab">Soybean Crush</button>
+      <button class="tab" data-tab="exports" role="tab">Exports</button>
       <button class="tab" data-tab="livestock" role="tab">Livestock &amp; Beef</button>
       <button class="tab" data-tab="cot" role="tab">Commitments of Traders</button>
       <button class="tab" data-tab="calendar" role="tab">Report Calendar</button>
@@ -366,6 +375,7 @@ table.cal td.nd{color:var(--dim);font-style:italic;}
     <div class="panel on" id="p-grain"></div>
     <div class="panel" id="p-wasde"></div>
     <div class="panel" id="p-crush"></div>
+    <div class="panel" id="p-exports"></div>
     <div class="panel" id="p-livestock"></div>
     <div class="panel" id="p-cot"></div>
     <div class="panel" id="p-calendar"></div>
@@ -461,7 +471,7 @@ function chart(id,cfg){var el=document.getElementById(id);if(!el)return;if(!wind
   Chart.defaults.font.family="'IBM Plex Sans',system-ui,sans-serif";Chart.defaults.color='#6B6E69';
   cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:{display:false}},y:{grid:{color:'#E2E0D9'}}}},cfg.options||{});
   cfg.plugins=(cfg.plugins||[]).concat([WM]);
-  charts.push(new Chart(el,cfg));}
+  var inst=new Chart(el,cfg);charts.push(inst);return inst;}
 var SAGE='#709070',GREY='#9A9C97',INK='#484848';
 
 /* ── Grain ── */
@@ -538,6 +548,251 @@ function crush(){
   el.innerHTML=h;
   var hist=s.history||[];
   chart('c-crush',{type:'bar',data:{labels:hist.map(function(x){return dMon(x.month);}),datasets:[{label:'Soybeans crushed (thousand tons)',data:hist.map(function(x){return Math.round(x.crush_tons/1e3);}),backgroundColor:SAGE}]},options:{plugins:{legend:{display:false}}}});
+}
+
+/* ── Exports (Inspections, Sales, Shipments & Pace) ── */
+function exportsTab(){
+  var s=D.exports&&D.exports.data,el=document.getElementById('p-exports');
+  if(!s||(!s.inspections&&!s.sales)){el.innerHTML=na('Export inspections and sales');return;}
+  var metas=s.commodities_meta||[],insp=(s.inspections&&s.inspections.commodities)||{},sales=(s.sales&&s.sales.commodities)||{},targets=s.wasde_targets||{};
+  if(!metas.length){el.innerHTML=na('Export inspections and sales');return;}
+  var curKey=metas[0].key,unitMode='wasde',chartView=s.sales?'commit':'insp',exChart=null;
+
+  function metaOf(k){return metas.filter(function(m){return m.key===k;})[0]||metas[0];}
+  function uShort(m){return unitMode==='mt'?'K MT':m.wasde_short;}
+  function uFull(m){return unitMode==='mt'?'Thousand Metric Tons':m.wasde_unit;}
+  function decOf(m,small){if(unitMode==='mt')return (m.key==='soyoil'||small)?1:0;return m.decimals;}
+  function conv(mt,m){return mt==null?null:(unitMode==='mt'?mt/1e3:mt*m.mt_to_wasde);}
+  function fv(mt,m,small){var v=conv(mt,m);return v==null?'—':n(v,decOf(m,small));}
+  function fsig(mt,m){var v=conv(mt,m);if(v==null)return '<span>—</span>';var d=decOf(m,Math.abs(v)<100);return '<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+n(v,d)+'</span>';}
+  function fpct(p){return p==null?'—':Number(p).toFixed(1)+'%';}
+  function altUnit(mt,m){if(mt==null)return '';return unitMode==='wasde'?(n(mt/1e3,Math.abs(mt)<1e5?1:0)+' K MT'):(n(mt*m.mt_to_wasde,m.decimals)+' '+m.wasde_short);}
+
+  var stamps=['<b>USDA Export Inspections (AMS/FGIS) &amp; Export Sales (FAS)</b>'];
+  if(s.inspections&&s.inspections.week_ending)stamps.push('Inspections wk end '+dISO(s.inspections.week_ending));
+  if(s.sales&&s.sales.week_ending)stamps.push('Sales &amp; shipments wk end '+dISO(s.sales.week_ending));
+  if(s.wasde_report_month)stamps.push('Pace vs. '+esc(s.wasde_report_month)+' WASDE');
+  stamps.push(upd('exports'));
+
+  el.innerHTML=stamp(stamps)+'<div class="sub">Export pace summary vs. USDA WASDE forecast</div><div id="ex-summary"></div>'+
+    '<div class="ex-bar"><div class="chips" id="ex-comms"></div><div class="chips" id="ex-units"></div></div>'+
+    '<div id="ex-detail"></div>'+
+    '<p class="note">Sources: Weekly export inspections from USDA Agricultural Marketing Service / Federal Grain Inspection Service (fgisonline.ams.usda.gov; WA_GR101, released Mondays); weekly export sales, shipments, and outstanding commitments from USDA Foreign Agricultural Service Export Sales Reporting (api.fas.usda.gov, released Thursdays); full-year export expectations from the USDA WAOB WASDE report matched to each commodity&rsquo;s active marketing year (Wheat: Jun&ndash;May; Corn &amp; Soybeans: Sep&ndash;Aug; Soybean Meal &amp; Oil: Oct&ndash;Sep). Conversion factors from metric tons: Corn 39.3683 bu/MT, Soybeans &amp; Wheat 36.7437 bu/MT, Soybean Meal 1.1023 short tons/MT, Soybean Oil 2,204.62 lb/MT. Seasonal pace compares marketing-year-to-date volume against the 5-year average seasonal completion share applied to the current USDA WASDE export forecast. FGIS inspections cover grain weighed under the U.S. Grain Standards Act and exclude some overland rail and truck shipments.</p>';
+
+  function renderSummary(){
+    var h='<div class="tw"><table class="t"><thead><tr><th>Commodity</th><th>USDA forecast</th><th>Inspections MYTD</th><th>Shipments MYTD</th><th>Total commitments</th><th>vs. 5-yr USDA pace</th><th>Weekly needed</th></tr></thead><tbody>';
+    metas.forEach(function(m){
+      var ic=insp[m.key],sc=sales[m.key],tg=targets[m.key]||{};
+      var paceObj=(sc&&sc.commit_pace)||(ic&&ic.pace)||null;
+      var my=(sc&&sc.my)||(ic&&ic.my)||tg.my||'';
+      var inspCell='—';
+      if(m.has_inspections&&ic){
+        inspCell='<b>'+fv(ic.mytd_mt,m)+'</b><span class="ex-sub">'+chg(ic.mytd_mt,ic.prior_mytd_mt)+' YoY</span>';
+      }
+      var shipCell='—';
+      if(sc){
+        shipCell='<b>'+fv(sc.accum_shipments_mt,m)+'</b><span class="ex-sub">'+fpct(sc.ship_pace&&sc.ship_pace.pct_wasde)+' of USDA</span>';
+      }
+      var commitCell='—';
+      if(sc){
+        var cSub=fpct(sc.commit_pace&&sc.commit_pace.pct_wasde)+' of USDA';
+        if(sc.commit_pace&&sc.commit_pace.avg5_pct!=null)cSub+=' (5-yr '+fpct(sc.commit_pace.avg5_pct)+')';
+        commitCell='<span class="hl">'+fv(sc.total_commit_mt,m)+'</span><span class="ex-sub">'+cSub+'</span>';
+      }
+      var paceCell='—';
+      if(paceObj&&paceObj.pace_diff_mt!=null){
+        var pd=paceObj.pace_diff_pct!=null?((paceObj.pace_diff_pct>=0?'+':'')+paceObj.pace_diff_pct.toFixed(1)+'%'):'';
+        paceCell=fsig(paceObj.pace_diff_mt,m)+(pd?'<span class="ex-sub">'+pd+(sc?' commitments':' inspections')+'</span>':'');
+      }
+      var needCell='—';
+      if(sc&&sc.ship_pace&&sc.ship_pace.needed_weekly_mt!=null){
+        var ns=sc.commit_pace&&sc.commit_pace.needed_weekly_mt!=null?fv(sc.commit_pace.needed_weekly_mt,m,true):'—';
+        needCell=fv(sc.ship_pace.needed_weekly_mt,m,true)+' ship<span class="ex-sub">'+ns+' sales/wk</span>';
+      } else if(ic&&ic.pace&&ic.pace.needed_weekly_mt!=null){
+        needCell=fv(ic.pace.needed_weekly_mt,m,true)+' insp<span class="ex-sub">4-wk avg '+fv(ic.avg_4wk_mt,m,true)+'</span>';
+      }
+      h+='<tr class="ex-row'+(m.key===curKey?' on':'')+'" data-ek="'+m.key+'">'+
+        '<td>'+esc(m.name)+'<span class="ex-sub">'+esc(my)+' &middot; '+esc(uShort(m))+'</span></td>'+
+        '<td>'+fv(tg.wasde_exports_mt,m)+'</td>'+
+        '<td>'+inspCell+'</td>'+
+        '<td>'+shipCell+'</td>'+
+        '<td>'+commitCell+'</td>'+
+        '<td>'+paceCell+'</td>'+
+        '<td>'+needCell+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    var box=document.getElementById('ex-summary');
+    box.innerHTML=h;
+    box.querySelectorAll('tr.ex-row').forEach(function(tr){tr.onclick=function(){curKey=tr.getAttribute('data-ek');renderAll();};});
+  }
+
+  function renderBars(){
+    var cEl=document.getElementById('ex-comms');
+    cEl.innerHTML=metas.map(function(m){return '<button class="chip'+(m.key===curKey?' on':'')+'" data-ek="'+m.key+'">'+esc(m.name)+'</button>';}).join('');
+    cEl.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){curKey=b.getAttribute('data-ek');renderAll();};});
+    var uEl=document.getElementById('ex-units');
+    uEl.innerHTML='<button class="chip'+(unitMode==='wasde'?' on':'')+'" data-u="wasde">WASDE units</button><button class="chip'+(unitMode==='mt'?' on':'')+'" data-u="mt">Metric tons</button>';
+    uEl.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){unitMode=b.getAttribute('data-u');renderAll();};});
+  }
+
+  function drawChart(m,ic,sc,tg){
+    if(exChart){var idx=charts.indexOf(exChart);if(idx>=0)charts.splice(idx,1);exChart.destroy();exChart=null;}
+    var cv=document.getElementById('c-exports');if(!cv)return;
+    var u=uShort(m),wMt=tg.wasde_exports_mt,datasets=[],labels=[];
+
+    function mapArr(arr){return (arr||[]).map(function(v){return v==null?null:+conv(v,m).toFixed(decOf(m,true));});}
+    function paceLine(shares){return (shares||[]).map(function(sh){return (sh==null||wMt==null)?null:+conv(wMt*sh,m).toFixed(decOf(m,true));});}
+
+    if(chartView==='commit'&&sc){
+      var sr=sc.series;labels=sr.labels||[];
+      datasets=[
+        {label:sc.my+' Commitments',data:mapArr(sr.commit_cum_mt),borderColor:SAGE,backgroundColor:SAGE,pointRadius:0,borderWidth:2.6,tension:.15},
+        {label:sc.prior_my+' Prior Year',data:mapArr(sr.prior_commit_cum_mt),borderColor:INK,backgroundColor:INK,pointRadius:0,borderWidth:1.6,tension:.15},
+        {label:(sc.hist_years||5)+'-Yr Average',data:mapArr(sr.avg5_commit_cum_mt),borderColor:GREY,backgroundColor:GREY,pointRadius:0,borderWidth:1.5,borderDash:[3,3],tension:.15}
+      ];
+      if(wMt!=null)datasets.push({label:'USDA WASDE Seasonal Pace',data:paceLine(sr.avg5_commit_share),borderColor:'#4E6A4E',backgroundColor:'#4E6A4E',pointRadius:0,borderWidth:1.8,borderDash:[7,4],tension:.15});
+      exChart=chart('c-exports',{type:'line',data:{labels:labels,datasets:datasets},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:uFull(m)+' ('+u+')'},grid:{color:'#E2E0D9'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
+    } else if(chartView==='ship'&&sc){
+      var sr=sc.series;labels=sr.labels||[];
+      datasets=[
+        {label:sc.my+' Shipments',data:mapArr(sr.ship_cum_mt),borderColor:SAGE,backgroundColor:SAGE,pointRadius:0,borderWidth:2.6,tension:.15},
+        {label:sc.prior_my+' Prior Year',data:mapArr(sr.prior_ship_cum_mt),borderColor:INK,backgroundColor:INK,pointRadius:0,borderWidth:1.6,tension:.15},
+        {label:(sc.hist_years||5)+'-Yr Average',data:mapArr(sr.avg5_ship_cum_mt),borderColor:GREY,backgroundColor:GREY,pointRadius:0,borderWidth:1.5,borderDash:[3,3],tension:.15}
+      ];
+      if(wMt!=null)datasets.push({label:'USDA WASDE Seasonal Pace',data:paceLine(sr.avg5_ship_share),borderColor:'#4E6A4E',backgroundColor:'#4E6A4E',pointRadius:0,borderWidth:1.8,borderDash:[7,4],tension:.15});
+      exChart=chart('c-exports',{type:'line',data:{labels:labels,datasets:datasets},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:uFull(m)+' ('+u+')'},grid:{color:'#E2E0D9'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
+    } else if(chartView==='insp'&&ic){
+      var sr=ic.series;labels=sr.labels||[];
+      datasets=[
+        {label:ic.my+' Inspections',data:mapArr(sr.cum_mt),borderColor:SAGE,backgroundColor:SAGE,pointRadius:0,borderWidth:2.6,tension:.15},
+        {label:ic.prior_my+' Prior Year',data:mapArr(sr.prior_cum_mt),borderColor:INK,backgroundColor:INK,pointRadius:0,borderWidth:1.6,tension:.15},
+        {label:(ic.hist_years||5)+'-Yr Average',data:mapArr(sr.avg5_cum_mt),borderColor:GREY,backgroundColor:GREY,pointRadius:0,borderWidth:1.5,borderDash:[3,3],tension:.15}
+      ];
+      if(wMt!=null)datasets.push({label:'USDA WASDE Seasonal Pace',data:paceLine(sr.avg5_share),borderColor:'#4E6A4E',backgroundColor:'#4E6A4E',pointRadius:0,borderWidth:1.8,borderDash:[7,4],tension:.15});
+      exChart=chart('c-exports',{type:'line',data:{labels:labels,datasets:datasets},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:uFull(m)+' ('+u+')'},grid:{color:'#E2E0D9'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
+    } else if(chartView==='weekly'){
+      if(sc){
+        var sr=sc.series,nW=(sr.dates||[]).length;labels=(sr.labels||[]).slice(0,nW);
+        var needS=sc.ship_pace&&sc.ship_pace.needed_weekly_mt!=null?+conv(sc.ship_pace.needed_weekly_mt,m).toFixed(decOf(m,true)):null;
+        datasets=[
+          {type:'bar',label:'Weekly Net Sales',data:mapArr(sr.weekly_sales_mt),backgroundColor:SAGE},
+          {type:'bar',label:'Weekly Shipments',data:mapArr(sr.weekly_ship_mt),backgroundColor:INK}
+        ];
+        if(needS!=null)datasets.push({type:'line',label:'Weekly Shipments Needed ('+needS+' '+u+')',data:labels.map(function(){return needS;}),borderColor:'#4E6A4E',borderDash:[6,4],borderWidth:1.8,pointRadius:0});
+        exChart=chart('c-exports',{type:'bar',data:{labels:labels,datasets:datasets},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:uFull(m)+' ('+u+')'},grid:{color:'#E2E0D9'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
+      } else if(ic){
+        var sr=ic.series,nW=(sr.dates||[]).length;labels=(sr.labels||[]).slice(0,nW);
+        var needI=ic.pace&&ic.pace.needed_weekly_mt!=null?+conv(ic.pace.needed_weekly_mt,m).toFixed(decOf(m,true)):null;
+        datasets=[
+          {type:'bar',label:ic.my+' Weekly Inspections',data:mapArr(sr.weekly_mt),backgroundColor:SAGE},
+          {type:'line',label:ic.prior_my+' Prior Year',data:mapArr((sr.prior_weekly_mt||[]).slice(0,nW)),borderColor:GREY,borderWidth:1.6,pointRadius:0}
+        ];
+        if(needI!=null)datasets.push({type:'line',label:'Weekly Pace Needed ('+needI+' '+u+')',data:labels.map(function(){return needI;}),borderColor:'#4E6A4E',borderDash:[6,4],borderWidth:1.8,pointRadius:0});
+        exChart=chart('c-exports',{type:'bar',data:{labels:labels,datasets:datasets},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:uFull(m)+' ('+u+')'},grid:{color:'#E2E0D9'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
+      }
+    }
+  }
+
+  function renderDetail(){
+    var m=metaOf(curKey),ic=insp[curKey],sc=sales[curKey],tg=targets[curKey]||{},u=uShort(m);
+    var availViews=[];
+    if(sc)availViews.push(['commit','Commitments pace'],['ship','Shipments pace']);
+    if(m.has_inspections&&ic)availViews.push(['insp','Inspections pace']);
+    if(sc||ic)availViews.push(['weekly',sc?'Weekly sales & shipments':'Weekly inspections']);
+    if(!availViews.some(function(v){return v[0]===chartView;})&&availViews.length)chartView=availViews[0][0];
+
+    var h='<div class="figs">';
+    var wks=(sc&&sc.weeks_remaining!=null)?sc.weeks_remaining:(ic&&ic.weeks_remaining!=null?ic.weeks_remaining:null);
+    h+='<div class="fig"><div class="k">USDA WASDE forecast</div><div class="v">'+fv(tg.wasde_exports_mt,m)+'</div><div class="d">'+esc(u)+(tg.wasde_column?' &middot; '+esc(tg.wasde_column):'')+(wks!=null?' &middot; '+wks.toFixed(1)+' wks left':'')+'</div></div>';
+    if(m.has_inspections&&ic){
+      h+='<div class="fig"><div class="k">Weekly inspections ('+dISO(ic.week_ending).replace(/, \d{4}$/,'')+')</div><div class="v">'+fv(ic.latest_mt,m,true)+'</div><div class="d">'+esc(u)+' ('+altUnit(ic.latest_mt,m)+') &middot; '+chg(ic.latest_mt,ic.prior_year_week_mt)+' YoY</div></div>';
+    }
+    if(sc){
+      h+='<div class="fig"><div class="k">Weekly net sales ('+dISO(sc.week_ending).replace(/, \d{4}$/,'')+')</div><div class="v">'+fv(sc.weekly_net_sales_mt,m,true)+'</div><div class="d">'+esc(u)+' ('+altUnit(sc.weekly_net_sales_mt,m)+') &middot; 4-wk avg '+fv(sc.avg_4wk_sales_mt,m,true)+'</div></div>';
+      h+='<div class="fig"><div class="k">Weekly shipments</div><div class="v">'+fv(sc.weekly_shipments_mt,m,true)+'</div><div class="d">'+esc(u)+' ('+altUnit(sc.weekly_shipments_mt,m)+') &middot; 4-wk avg '+fv(sc.avg_4wk_shipments_mt,m,true)+'</div></div>';
+      h+='<div class="fig"><div class="k">Total commitments</div><div class="v">'+fv(sc.total_commit_mt,m)+'</div><div class="d">'+fpct(sc.commit_pace&&sc.commit_pace.pct_wasde)+' of USDA'+(sc.commit_pace&&sc.commit_pace.avg5_pct!=null?' (5-yr '+fpct(sc.commit_pace.avg5_pct)+')':'')+'</div></div>';
+    }
+    var mainPace=(sc&&sc.commit_pace)||(ic&&ic.pace);
+    if(mainPace&&mainPace.pace_diff_mt!=null){
+      var needTxt='';
+      if(sc&&sc.ship_pace&&sc.ship_pace.needed_weekly_mt!=null)needTxt=' &middot; Need '+fv(sc.ship_pace.needed_weekly_mt,m,true)+' ship/wk';
+      else if(ic&&ic.pace&&ic.pace.needed_weekly_mt!=null)needTxt=' &middot; Need '+fv(ic.pace.needed_weekly_mt,m,true)+'/wk';
+      h+='<div class="fig"><div class="k">vs. 5-yr USDA pace</div><div class="v">'+fsig(mainPace.pace_diff_mt,m)+'</div><div class="d">'+esc(u)+(sc?' commitments':' inspections')+needTxt+'</div></div>';
+    }
+    h+='</div>';
+
+    // Detail tables: side-by-side for grains (Inspections + Sales), full-width for Meal/Oil (Sales only)
+    var showInspBlock=m.has_inspections;
+    h+='<div class="'+(showInspBlock?'two':'')+'" style="margin-top:28px">';
+    if(showInspBlock){
+      h+='<div><div class="sub">Export inspections (USDA AMS / FGIS)</div>';
+      if(ic){
+        var ip=ic.pace||{};
+        h+='<div class="tw"><table class="t"><thead><tr><th>'+esc(m.name)+' ('+esc(u)+')</th><th>Current</th><th>Prior yr</th><th>Change</th></tr></thead><tbody>';
+        h+='<tr><td>Week ending '+dISO(ic.week_ending)+'</td><td class="hl">'+fv(ic.latest_mt,m,true)+'</td><td>'+fv(ic.prior_year_week_mt,m,true)+'</td><td>'+chg(ic.latest_mt,ic.prior_year_week_mt)+'</td></tr>';
+        h+='<tr><td>Prior week (WoW)</td><td>'+fv(ic.prev_week_mt,m,true)+'</td><td>—</td><td>'+chg(ic.latest_mt,ic.prev_week_mt)+'</td></tr>';
+        h+='<tr><td>4-week average</td><td>'+fv(ic.avg_4wk_mt,m,true)+'</td><td>—</td><td>—</td></tr>';
+        h+='<tr><td>MYTD cumulative (wk '+ic.week_num+')</td><td class="hl">'+fv(ic.mytd_mt,m)+'</td><td>'+fv(ic.prior_mytd_mt,m)+'</td><td>'+chg(ic.mytd_mt,ic.prior_mytd_mt)+'</td></tr>';
+        h+='<tr><td>% of USDA WASDE forecast</td><td class="hl">'+fpct(ip.pct_wasde)+'</td><td>'+fpct(ip.prior_pct_wasde)+'</td><td>'+(ip.avg5_pct!=null?'5-yr '+fpct(ip.avg5_pct):'—')+'</td></tr>';
+        h+='<tr><td>Seasonal expected MYTD</td><td>'+fv(ip.seasonal_expected_mt,m)+'</td><td>—</td><td>'+fsig(ip.pace_diff_mt,m)+'</td></tr>';
+        h+='<tr><td>Weekly pace needed to hit USDA</td><td class="hl">'+fv(ip.needed_weekly_mt,m,true)+'</td><td>—</td><td>'+(ip.needed_weekly_mt!=null&&ic.avg_4wk_mt!=null?chg(ic.avg_4wk_mt,ip.needed_weekly_mt)+' 4-wk':'—')+'</td></tr>';
+        h+='<tr><td>Implied full-year seasonal pace</td><td>'+fv(ip.implied_fy_mt,m)+'</td><td>'+fv(ic.prior_full_mt,m)+'</td><td>'+chg(ip.implied_fy_mt,tg.wasde_exports_mt)+' vs USDA</td></tr>';
+        h+='</tbody></table></div>';
+      } else h+=na(m.name+' export inspections');
+      h+='</div>';
+    }
+
+    h+='<div><div class="sub">Export sales &amp; shipments (USDA FAS)</div>';
+    if(sc){
+      var sp=sc.ship_pace||{},cp=sc.commit_pace||{};
+      h+='<div class="tw"><table class="t"><thead><tr><th>'+esc(m.name)+' ('+esc(u)+')</th><th>Current</th><th>Prior yr</th><th>Change</th></tr></thead><tbody>';
+      h+='<tr><td>Weekly net sales ('+dISO(sc.week_ending)+')</td><td class="hl">'+fv(sc.weekly_net_sales_mt,m,true)+'</td><td>'+fv(sc.prior_year_week_sales_mt,m,true)+'</td><td>'+chg(sc.weekly_net_sales_mt,sc.prior_year_week_sales_mt)+'</td></tr>';
+      h+='<tr><td>Next-MY net sales / outstanding</td><td>'+fv(sc.next_my_net_sales_mt,m,true)+'</td><td>'+fv(sc.next_my_outstanding_mt,m,true)+' out</td><td>—</td></tr>';
+      h+='<tr><td>Weekly shipments</td><td class="hl">'+fv(sc.weekly_shipments_mt,m,true)+'</td><td>'+fv(sc.prior_year_week_shipments_mt,m,true)+'</td><td>'+chg(sc.weekly_shipments_mt,sc.prior_year_week_shipments_mt)+'</td></tr>';
+      h+='<tr><td>4-week average (sales / ship)</td><td>'+fv(sc.avg_4wk_sales_mt,m,true)+'</td><td>'+fv(sc.avg_4wk_shipments_mt,m,true)+' ship</td><td>—</td></tr>';
+      h+='<tr><td>MYTD shipments (wk '+sc.week_num+')</td><td class="hl">'+fv(sc.accum_shipments_mt,m)+'</td><td>'+fv(sc.prior_accum_shipments_mt,m)+'</td><td>'+chg(sc.accum_shipments_mt,sc.prior_accum_shipments_mt)+'</td></tr>';
+      h+='<tr><td>Outstanding unshipped sales</td><td>'+fv(sc.outstanding_mt,m)+'</td><td>'+fv(sc.prior_outstanding_mt,m)+'</td><td>'+chg(sc.outstanding_mt,sc.prior_outstanding_mt)+'</td></tr>';
+      h+='<tr><td>Total commitments</td><td class="hl">'+fv(sc.total_commit_mt,m)+'</td><td>'+fv(sc.prior_total_commit_mt,m)+'</td><td>'+chg(sc.total_commit_mt,sc.prior_total_commit_mt)+'</td></tr>';
+      h+='<tr><td>Shipments % of USDA forecast</td><td>'+fpct(sp.pct_wasde)+'</td><td>'+fpct(sp.prior_pct_wasde)+'</td><td>'+(sp.avg5_pct!=null?'5-yr '+fpct(sp.avg5_pct):'—')+'</td></tr>';
+      h+='<tr><td>Commitments % of USDA forecast</td><td class="hl">'+fpct(cp.pct_wasde)+'</td><td>'+fpct(cp.prior_pct_wasde)+'</td><td>'+(cp.avg5_pct!=null?'5-yr '+fpct(cp.avg5_pct):'—')+'</td></tr>';
+      h+='<tr><td>Weekly needed (ship / sales)</td><td class="hl">'+fv(sp.needed_weekly_mt,m,true)+' ship</td><td>'+fv(cp.needed_weekly_mt,m,true)+' sales</td><td>'+fsig(cp.pace_diff_mt,m)+' pace</td></tr>';
+      h+='</tbody></table></div>';
+    } else h+=na(m.name+' weekly export sales');
+    h+='</div></div>';
+
+    // Seasonal pace charts
+    if(availViews.length){
+      h+='<div class="sub" style="margin-top:36px">'+esc(m.name)+' seasonal export pace ('+esc(uFull(m))+')</div>';
+      h+='<div class="chips" id="ex-views">'+availViews.map(function(v){return '<button class="chip'+(v[0]===chartView?' on':'')+'" data-v="'+v[0]+'">'+v[1]+'</button>';}).join('')+'</div>';
+      h+='<div class="chart tall"><canvas id="c-exports"></canvas></div>';
+    }
+
+    // Top MYTD export destinations
+    if(sc&&sc.destinations&&sc.destinations.length){
+      h+='<div class="sub" style="margin-top:36px">Top export buyers &mdash; '+esc(m.name)+' '+esc(sc.my)+' MYTD ('+esc(u)+')</div>';
+      h+='<div class="tw"><table class="t"><thead><tr><th>Destination</th><th>MYTD shipments</th><th>Outstanding sales</th><th>Total commitments</th><th>Latest wk sales</th><th>Share</th></tr></thead><tbody>';
+      sc.destinations.forEach(function(d){
+        h+='<tr><td>'+esc(d.country)+'</td><td>'+fv(d.accum_mt,m)+'</td><td>'+fv(d.outstanding_mt,m)+'</td><td class="hl">'+fv(d.total_commit_mt,m)+'</td><td>'+fv(d.weekly_net_mt,m,true)+'</td><td>'+fpct(d.share_pct)+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    } else if(ic&&ic.destinations&&ic.destinations.length){
+      h+='<div class="sub" style="margin-top:36px">Top inspection destinations &mdash; '+esc(m.name)+' '+esc(ic.my)+' MYTD ('+esc(u)+')</div>';
+      h+='<div class="tw"><table class="t"><thead><tr><th>Destination</th><th>MYTD inspected</th><th>Share</th></tr></thead><tbody>';
+      ic.destinations.forEach(function(d){
+        h+='<tr><td>'+esc(d.country)+'</td><td class="hl">'+fv(d.mt,m)+'</td><td>'+fpct(d.share_pct)+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
+
+    var det=document.getElementById('ex-detail');
+    det.innerHTML=h;
+    var vEl=document.getElementById('ex-views');
+    if(vEl){vEl.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){chartView=b.getAttribute('data-v');vEl.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===chartView);});drawChart(m,ic,sc,tg);};});}
+    drawChart(m,ic,sc,tg);
+  }
+
+  function renderAll(){renderSummary();renderBars();renderDetail();}
+  renderAll();
 }
 
 /* ── Livestock ── */
@@ -629,6 +884,8 @@ function calendar(){
     h+='<tr><td><b>'+esc(x.r.name)+'</b><span class="ag">'+esc(x.r.agency)+'</span></td>';
     h+=x.next?'<td class="hl">'+dDay(x.next)+'</td><td>'+tCT(x.next)+'</td>':'<td class="nd" colspan="2">Not yet posted by USDA</td>';
     h+='<td>'+(x.then?dISO(x.then.slice(0,10)):'—')+'</td><td>'+esc(x.r.tab)+'</td></tr>';});
+  h+='<tr><td><b>Export Inspections (WA_GR101)</b><span class="ag">USDA AMS / FGIS</span></td><td colspan="3">Weekly, Monday 10:00 AM CT (Tuesday after federal holidays)</td><td>Exports</td></tr>';
+  h+='<tr><td><b>U.S. Export Sales</b><span class="ag">USDA FAS</span></td><td colspan="3">Weekly, Thursday 7:30 AM CT (Friday after federal holidays)</td><td>Exports</td></tr>';
   h+='<tr><td><b>Boxed Beef Cutout (LM_XB403)</b><span class="ag">USDA AMS</span></td><td colspan="3">Every business day, afternoon</td><td>Livestock &amp; Beef</td></tr>';
   h+='<tr><td><b>Commitments of Traders</b><span class="ag">CFTC</span></td><td colspan="3">Twice weekly, Wednesday &amp; Friday 2:30 PM CT (shifts around federal holidays)</td><td>Commitments of Traders</td></tr>';
   h+='</tbody></table></div>';
@@ -656,7 +913,7 @@ function publications(){
   row.addEventListener('scroll',arrows,{passive:true});window.addEventListener('resize',arrows);arrows();
 }
 
-[grain,wasde,crush,livestock,cot,calendar,publications].forEach(function(f){try{f();}catch(e){console.error(e);}});
+[grain,wasde,crush,exportsTab,livestock,cot,calendar,publications].forEach(function(f){try{f();}catch(e){console.error(e);}});
 
 function tab(name){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name);});
