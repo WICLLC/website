@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -58,7 +58,7 @@
     }
    ]
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "cot": {
   "data": {
@@ -4784,7 +4784,7 @@
     "ref": "2026-12-01"
    },
    "cutout": {
-    "choice": 360.47,
+    "choice": 361.54,
     "fields": [
      "choice_600_900_current",
      "select_600_900_current"
@@ -7401,50 +7401,50 @@
       "select": 349.18
      },
      {
-      "choice": 360.47,
-      "date": "2026-12-28",
-      "select": 352.17
+      "choice": 361.54,
+      "date": "2026-12-29",
+      "select": 341.82
      }
     ],
     "primals": [
      {
-      "choice": 661.41,
+      "choice": 616.2,
       "primal": "Rib",
-      "select": 640.77
+      "select": 531.08
      },
      {
-      "choice": 305.1,
+      "choice": 317.56,
       "primal": "Chuck",
-      "select": 310.96
+      "select": 315.66
      },
      {
-      "choice": 284.45,
+      "choice": 287.81,
       "primal": "Round",
-      "select": 285.69
+      "select": 283.43
      },
      {
-      "choice": 452.36,
+      "choice": 458.52,
       "primal": "Loin",
-      "select": 415.53
+      "select": 420.4
      },
      {
-      "choice": 298.35,
+      "choice": 304.48,
       "primal": "Brisket",
-      "select": 296.58
+      "select": 298.14
      },
      {
-      "choice": 212.84,
+      "choice": 213.31,
       "primal": "Plate",
-      "select": 212.84
+      "select": 213.31
      },
      {
-      "choice": 153.99,
+      "choice": 157.95,
       "primal": "Flank",
-      "select": 152.52
+      "select": 156.34
      }
     ],
-    "report_date": "2026-12-28",
-    "select": 352.17
+    "report_date": "2026-12-29",
+    "select": 341.82
    },
    "hogs": {
     "all": 75797000.0,
@@ -7457,7 +7457,7 @@
     "ref": "2026-12-01"
    }
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "publications": {
   "data": {
