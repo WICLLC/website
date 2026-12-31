@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -58,7 +58,7 @@
     }
    ]
   },
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
  },
  "cot": {
   "data": {
@@ -1579,90 +1579,90 @@
    "sales": {
     "commodities": {
      "corn": {
-      "accum_shipments_mt": 18499558,
-      "avg5_commit_mt": 35472049,
-      "avg5_commit_share_at_wk": 0.571,
-      "avg5_ship_mt": 14408149,
-      "avg5_ship_share_at_wk": 0.2274,
-      "avg_4wk_sales_mt": 1333627,
-      "avg_4wk_shipments_mt": 1092058,
+      "accum_shipments_mt": 19621631,
+      "avg5_commit_mt": 36253874,
+      "avg5_commit_share_at_wk": 0.5844,
+      "avg5_ship_mt": 15411679,
+      "avg5_ship_share_at_wk": 0.2443,
+      "avg_4wk_sales_mt": 1332722,
+      "avg_4wk_shipments_mt": 1129308,
       "commit_pace": {
-       "avg5_pct": 57.1,
-       "implied_fy_mt": 63963410,
-       "needed_weekly_mt": 1202005,
-       "pace_diff_mt": -9527314,
-       "pace_diff_pct": -20.7,
-       "pct_wasde": 45.3,
-       "prior_pct_wasde": 57.2,
-       "remaining_mt": 44125616,
-       "seasonal_expected_mt": 46050421
+       "avg5_pct": 58.4,
+       "implied_fy_mt": 64757938,
+       "needed_weekly_mt": 1198661,
+       "pace_diff_mt": -9286575,
+       "pace_diff_pct": -19.7,
+       "pct_wasde": 46.9,
+       "prior_pct_wasde": 58.0,
+       "remaining_mt": 42804184,
+       "seasonal_expected_mt": 47131114
       },
       "destinations": [
        {
-        "accum_mt": 7411533,
+        "accum_mt": 7772731,
         "country": "Mexico",
-        "outstanding_mt": 7622728,
-        "share_pct": 41.2,
-        "total_commit_mt": 15034261,
-        "weekly_net_mt": 857035
+        "outstanding_mt": 7560025,
+        "share_pct": 40.5,
+        "total_commit_mt": 15332756,
+        "weekly_net_mt": 298495
        },
        {
-        "accum_mt": 3290213,
+        "accum_mt": 3592686,
         "country": "Japan",
-        "outstanding_mt": 2117161,
-        "share_pct": 14.8,
-        "total_commit_mt": 5407374,
-        "weekly_net_mt": 235426
+        "outstanding_mt": 2054239,
+        "share_pct": 14.9,
+        "total_commit_mt": 5646925,
+        "weekly_net_mt": 239551
        },
        {
         "accum_mt": 0,
         "country": "Unknown",
-        "outstanding_mt": 3797909,
-        "share_pct": 10.4,
-        "total_commit_mt": 3797909,
-        "weekly_net_mt": 259390
+        "outstanding_mt": 3990158,
+        "share_pct": 10.5,
+        "total_commit_mt": 3990158,
+        "weekly_net_mt": 192249
        },
        {
-        "accum_mt": 2316455,
+        "accum_mt": 2492038,
         "country": "Colombia",
-        "outstanding_mt": 1214329,
-        "share_pct": 9.7,
-        "total_commit_mt": 3530784,
-        "weekly_net_mt": 269145
+        "outstanding_mt": 1294457,
+        "share_pct": 10.0,
+        "total_commit_mt": 3786495,
+        "weekly_net_mt": 255711
        },
        {
-        "accum_mt": 1676880,
+        "accum_mt": 1746727,
         "country": "South Korea",
-        "outstanding_mt": 996375,
-        "share_pct": 7.3,
-        "total_commit_mt": 2673255,
-        "weekly_net_mt": 133845
+        "outstanding_mt": 993366,
+        "share_pct": 7.2,
+        "total_commit_mt": 2740093,
+        "weekly_net_mt": 66838
        },
        {
-        "accum_mt": 449055,
+        "accum_mt": 469797,
         "country": "Honduras",
-        "outstanding_mt": 324025,
+        "outstanding_mt": 307046,
         "share_pct": 2.1,
-        "total_commit_mt": 773080,
-        "weekly_net_mt": 1934
+        "total_commit_mt": 776843,
+        "weekly_net_mt": 3763
        }
       ],
       "hist_years": 5,
       "my": "2026/27",
       "my_end_year": 2027,
-      "next_my_net_sales_mt": 0,
-      "next_my_outstanding_mt": 1038211,
-      "outstanding_mt": 18023549,
-      "prior_accum_shipments_mt": 24617850,
+      "next_my_net_sales_mt": 22400,
+      "next_my_outstanding_mt": 1060611,
+      "outstanding_mt": 18222908,
+      "prior_accum_shipments_mt": 26017656,
       "prior_full_shipments_mt": 86014275,
       "prior_my": "2025/26",
-      "prior_outstanding_mt": 25163243,
-      "prior_total_commit_mt": 49781093,
-      "prior_week_sales_mt": 1020499,
-      "prior_week_shipments_mt": 1096127,
-      "prior_year_week_sales_mt": 2202287,
-      "prior_year_week_shipments_mt": 1758657,
-      "release_date": "2026-12-23",
+      "prior_outstanding_mt": 24500053,
+      "prior_total_commit_mt": 50517709,
+      "prior_week_sales_mt": 2038139,
+      "prior_week_shipments_mt": 1040209,
+      "prior_year_week_sales_mt": 736616,
+      "prior_year_week_shipments_mt": 1399806,
+      "release_date": "2026-12-31",
       "series": {
        "avg5_commit_cum_mt": [
         16633379,
@@ -1896,7 +1896,8 @@
         32513652,
         33464469,
         34484968,
-        36523107
+        36523107,
+        37844539
        ],
        "dates": [
         "2026-09-03",
@@ -1914,7 +1915,8 @@
         "2026-11-26",
         "2026-12-03",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-24"
        ],
        "labels": [
         "Sep 3",
@@ -2094,7 +2096,8 @@
         15104398,
         16363222,
         17459349,
-        18499558
+        18499558,
+        19621631
        ],
        "weekly_sales_mt": [
         1928704,
@@ -2112,7 +2115,8 @@
         1325053,
         950817,
         1020499,
-        2038139
+        2038139,
+        1321432
        ],
        "weekly_ship_mt": [
         775447,
@@ -2130,112 +2134,113 @@
         973072,
         1258824,
         1096127,
-        1040209
+        1040209,
+        1122073
        ]
       },
       "ship_pace": {
-       "avg5_pct": 22.7,
-       "implied_fy_mt": 81352498,
-       "needed_weekly_mt": 1692976,
-       "pace_diff_mt": 160038,
-       "pace_diff_pct": 0.9,
-       "pct_wasde": 22.9,
-       "prior_pct_wasde": 28.3,
-       "remaining_mt": 62149165,
-       "seasonal_expected_mt": 18339520
+       "avg5_pct": 24.4,
+       "implied_fy_mt": 80317769,
+       "needed_weekly_mt": 1708964,
+       "pace_diff_mt": -80852,
+       "pace_diff_pct": -0.4,
+       "pct_wasde": 24.3,
+       "prior_pct_wasde": 29.9,
+       "remaining_mt": 61027092,
+       "seasonal_expected_mt": 19702483
       },
-      "total_commit_mt": 36523107,
-      "week_ending": "2026-12-17",
-      "week_num": 16,
-      "weekly_net_sales_mt": 2038139,
-      "weekly_shipments_mt": 1040209,
-      "weeks_remaining": 36.71
+      "total_commit_mt": 37844539,
+      "week_ending": "2026-12-24",
+      "week_num": 17,
+      "weekly_net_sales_mt": 1321432,
+      "weekly_shipments_mt": 1122073,
+      "weeks_remaining": 35.71
      },
      "soybeans": {
-      "accum_shipments_mt": 22621702,
-      "avg5_commit_mt": 37054246,
-      "avg5_commit_share_at_wk": 0.7541,
-      "avg5_ship_mt": 22840592,
-      "avg5_ship_share_at_wk": 0.4617,
-      "avg_4wk_sales_mt": 1286025,
-      "avg_4wk_shipments_mt": 1354181,
+      "accum_shipments_mt": 24097541,
+      "avg5_commit_mt": 37644516,
+      "avg5_commit_share_at_wk": 0.7667,
+      "avg5_ship_mt": 24311410,
+      "avg5_ship_share_at_wk": 0.4915,
+      "avg_4wk_sales_mt": 1211242,
+      "avg_4wk_shipments_mt": 1395327,
       "commit_pace": {
-       "avg5_pct": 75.4,
-       "implied_fy_mt": 51438096,
-       "needed_weekly_mt": 233331,
-       "pace_diff_mt": 3079030,
-       "pace_diff_pct": 8.6,
-       "pct_wasde": 81.9,
-       "prior_pct_wasde": 64.2,
-       "remaining_mt": 8565575,
-       "seasonal_expected_mt": 35710438
+       "avg5_pct": 76.7,
+       "implied_fy_mt": 52063923,
+       "needed_weekly_mt": 208279,
+       "pace_diff_mt": 3610299,
+       "pace_diff_pct": 9.9,
+       "pct_wasde": 84.3,
+       "prior_pct_wasde": 67.1,
+       "remaining_mt": 7437633,
+       "seasonal_expected_mt": 36307111
       },
       "destinations": [
        {
-        "accum_mt": 12608478,
+        "accum_mt": 13542872,
         "country": "China",
-        "outstanding_mt": 8043000,
-        "share_pct": 53.2,
-        "total_commit_mt": 20651478,
-        "weekly_net_mt": 108988
+        "outstanding_mt": 7985000,
+        "share_pct": 53.9,
+        "total_commit_mt": 21527872,
+        "weekly_net_mt": 876394
        },
        {
         "accum_mt": 0,
         "country": "Unknown",
-        "outstanding_mt": 4613800,
-        "share_pct": 11.9,
-        "total_commit_mt": 4613800,
-        "weekly_net_mt": -260800
+        "outstanding_mt": 4397150,
+        "share_pct": 11.0,
+        "total_commit_mt": 4397150,
+        "weekly_net_mt": -216650
        },
        {
-        "accum_mt": 1619125,
+        "accum_mt": 1730764,
         "country": "Mexico",
-        "outstanding_mt": 1374511,
-        "share_pct": 7.7,
-        "total_commit_mt": 2993636,
-        "weekly_net_mt": 111993
+        "outstanding_mt": 1322749,
+        "share_pct": 7.6,
+        "total_commit_mt": 3053513,
+        "weekly_net_mt": 59877
        },
        {
         "accum_mt": 1186876,
         "country": "Egypt",
-        "outstanding_mt": 207000,
-        "share_pct": 3.6,
-        "total_commit_mt": 1393876,
-        "weekly_net_mt": 45507
+        "outstanding_mt": 310000,
+        "share_pct": 3.7,
+        "total_commit_mt": 1496876,
+        "weekly_net_mt": 103000
+       },
+       {
+        "accum_mt": 845776,
+        "country": "Japan",
+        "outstanding_mt": 308062,
+        "share_pct": 2.9,
+        "total_commit_mt": 1153838,
+        "weekly_net_mt": 118370
        },
        {
         "accum_mt": 975418,
         "country": "Spain",
         "outstanding_mt": 66000,
-        "share_pct": 2.7,
+        "share_pct": 2.6,
         "total_commit_mt": 1041418,
-        "weekly_net_mt": 62250
-       },
-       {
-        "accum_mt": 776742,
-        "country": "Japan",
-        "outstanding_mt": 258726,
-        "share_pct": 2.7,
-        "total_commit_mt": 1035468,
-        "weekly_net_mt": 45488
+        "weekly_net_mt": 0
        }
       ],
       "hist_years": 5,
       "my": "2026/27",
       "my_end_year": 2027,
-      "next_my_net_sales_mt": 9000,
-      "next_my_outstanding_mt": 51472,
-      "outstanding_mt": 16167766,
-      "prior_accum_shipments_mt": 13965064,
+      "next_my_net_sales_mt": 12500,
+      "next_my_outstanding_mt": 63972,
+      "outstanding_mt": 15819869,
+      "prior_accum_shipments_mt": 15185041,
       "prior_full_shipments_mt": 41006507,
       "prior_my": "2025/26",
-      "prior_outstanding_mt": 12505912,
-      "prior_total_commit_mt": 26470976,
-      "prior_week_sales_mt": 1026532,
-      "prior_week_shipments_mt": 1259991,
-      "prior_year_week_sales_mt": 987082,
-      "prior_year_week_shipments_mt": 850870,
-      "release_date": "2026-12-23",
+      "prior_outstanding_mt": 12463680,
+      "prior_total_commit_mt": 27648721,
+      "prior_week_sales_mt": 421625,
+      "prior_week_shipments_mt": 1293535,
+      "prior_year_week_sales_mt": 1177745,
+      "prior_year_week_shipments_mt": 1219977,
+      "release_date": "2026-12-31",
       "series": {
        "avg5_commit_cum_mt": [
         17141363,
@@ -2469,7 +2474,8 @@
         35072442,
         37341311,
         38367843,
-        38789468
+        38789468,
+        39917410
        ],
        "dates": [
         "2026-09-03",
@@ -2487,7 +2493,8 @@
         "2026-11-26",
         "2026-12-03",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-24"
        ],
        "labels": [
         "Sep 3",
@@ -2667,7 +2674,8 @@
         18516232,
         20068176,
         21328167,
-        22621702
+        22621702,
+        24097541
        ],
        "weekly_sales_mt": [
         2637302,
@@ -2685,7 +2693,8 @@
         1427074,
         2268869,
         1026532,
-        421625
+        421625,
+        1127942
        ],
        "weekly_ship_mt": [
         180613,
@@ -2703,94 +2712,95 @@
         1311253,
         1551944,
         1259991,
-        1293535
+        1293535,
+        1475839
        ]
       },
       "ship_pace": {
-       "avg5_pct": 46.2,
-       "implied_fy_mt": 48996539,
-       "needed_weekly_mt": 673749,
-       "pace_diff_mt": 757879,
+       "avg5_pct": 49.1,
+       "implied_fy_mt": 49028568,
+       "needed_weekly_mt": 651288,
+       "pace_diff_mt": 822537,
        "pace_diff_pct": 3.5,
-       "pct_wasde": 47.8,
-       "prior_pct_wasde": 33.9,
-       "remaining_mt": 24733341,
-       "seasonal_expected_mt": 21863823
+       "pct_wasde": 50.9,
+       "prior_pct_wasde": 36.8,
+       "remaining_mt": 23257502,
+       "seasonal_expected_mt": 23275004
       },
-      "total_commit_mt": 38789468,
-      "week_ending": "2026-12-17",
-      "week_num": 16,
-      "weekly_net_sales_mt": 421625,
-      "weekly_shipments_mt": 1293535,
-      "weeks_remaining": 36.71
+      "total_commit_mt": 39917410,
+      "week_ending": "2026-12-24",
+      "week_num": 17,
+      "weekly_net_sales_mt": 1127942,
+      "weekly_shipments_mt": 1475839,
+      "weeks_remaining": 35.71
      },
      "soymeal": {
-      "accum_shipments_mt": 3656078,
-      "avg5_commit_mt": 7231319,
-      "avg5_commit_share_at_wk": 0.5177,
-      "avg5_ship_mt": 3097712,
-      "avg5_ship_share_at_wk": 0.2229,
-      "avg_4wk_sales_mt": 286486,
-      "avg_4wk_shipments_mt": 324586,
+      "accum_shipments_mt": 3994089,
+      "avg5_commit_mt": 7332640,
+      "avg5_commit_share_at_wk": 0.5247,
+      "avg5_ship_mt": 3342325,
+      "avg5_ship_share_at_wk": 0.2406,
+      "avg_4wk_sales_mt": 278392,
+      "avg_4wk_shipments_mt": 313861,
       "commit_pace": {
-       "avg5_pct": 51.8,
-       "implied_fy_mt": 16804387,
-       "needed_weekly_mt": 290084,
-       "pace_diff_mt": -1961414,
-       "pace_diff_pct": -18.4,
-       "pct_wasde": 42.2,
-       "prior_pct_wasde": 47.7,
-       "remaining_mt": 11893463,
-       "seasonal_expected_mt": 10661045
+       "avg5_pct": 52.5,
+       "implied_fy_mt": 17123998,
+       "needed_weekly_mt": 290203,
+       "pace_diff_mt": -1820234,
+       "pace_diff_pct": -16.8,
+       "pct_wasde": 43.6,
+       "prior_pct_wasde": 48.3,
+       "remaining_mt": 11608132,
+       "seasonal_expected_mt": 10805196
       },
       "destinations": [
        {
-        "accum_mt": 681793,
+        "accum_mt": 682849,
         "country": "Philippines",
-        "outstanding_mt": 881673,
-        "share_pct": 18.0,
-        "total_commit_mt": 1563466,
-        "weekly_net_mt": 245815
+        "outstanding_mt": 926617,
+        "share_pct": 17.9,
+        "total_commit_mt": 1609466,
+        "weekly_net_mt": 46000
        },
        {
-        "accum_mt": 622406,
+        "accum_mt": 691293,
         "country": "Mexico",
-        "outstanding_mt": 747265,
-        "share_pct": 15.7,
-        "total_commit_mt": 1369671,
-        "weekly_net_mt": 56993
+        "outstanding_mt": 711899,
+        "share_pct": 15.6,
+        "total_commit_mt": 1403192,
+        "weekly_net_mt": 33521
        },
        {
-        "accum_mt": 335472,
+        "accum_mt": 346114,
         "country": "Colombia",
-        "outstanding_mt": 334533,
-        "share_pct": 7.7,
-        "total_commit_mt": 670005,
-        "weekly_net_mt": 32425
+        "outstanding_mt": 365897,
+        "share_pct": 7.9,
+        "total_commit_mt": 712011,
+        "weekly_net_mt": 42006
        },
        {
-        "accum_mt": 290088,
+        "accum_mt": 353984,
         "country": "Vietnam",
-        "outstanding_mt": 337149,
-        "share_pct": 7.2,
-        "total_commit_mt": 627237,
-        "weekly_net_mt": 413
+        "outstanding_mt": 336412,
+        "share_pct": 7.7,
+        "total_commit_mt": 690396,
+        "weekly_net_mt": 63159
        },
        {
-        "accum_mt": 126163,
+        "accum_mt": 140069,
         "country": "Canada",
-        "outstanding_mt": 365392,
-        "share_pct": 5.7,
-        "total_commit_mt": 491555,
-        "weekly_net_mt": 6557
+        "outstanding_mt": 357669,
+        "share_pct": 5.5,
+        "total_commit_mt": 497738,
+        "weekly_net_mt": 6183
        },
        {
         "accum_mt": 0,
         "country": "Unknown",
-        "outstanding_mt": 397310,
-        "share_pct": 4.6,
-        "total_commit_mt": 397310,
-        "weekly_net_mt": 61500
+        "outstanding_mt": 398210,
+        "share_pct": 4.4,
+        "total_commit_mt": 398210,
+        "weekly_net_mt": 900
        }
       ],
       "hist_years": 5,
@@ -2798,17 +2808,17 @@
       "my_end_year": 2027,
       "next_my_net_sales_mt": 0,
       "next_my_outstanding_mt": 4126,
-      "outstanding_mt": 5043553,
-      "prior_accum_shipments_mt": 3601924,
+      "outstanding_mt": 4990873,
+      "prior_accum_shipments_mt": 3862723,
       "prior_full_shipments_mt": 17220768,
       "prior_my": "2025/26",
-      "prior_outstanding_mt": 5181960,
-      "prior_total_commit_mt": 8783884,
-      "prior_week_sales_mt": 298132,
-      "prior_week_shipments_mt": 383082,
-      "prior_year_week_sales_mt": 299131,
-      "prior_year_week_shipments_mt": 394613,
-      "release_date": "2026-12-23",
+      "prior_outstanding_mt": 5031803,
+      "prior_total_commit_mt": 8894526,
+      "prior_week_sales_mt": 455818,
+      "prior_week_shipments_mt": 264247,
+      "prior_year_week_sales_mt": 110642,
+      "prior_year_week_shipments_mt": 260799,
+      "release_date": "2026-12-31",
       "series": {
        "avg5_commit_cum_mt": [
         4286582,
@@ -3038,7 +3048,8 @@
         7871395,
         7945681,
         8243813,
-        8699631
+        8699631,
+        8984962
        ],
        "dates": [
         "2026-10-01",
@@ -3052,7 +3063,8 @@
         "2026-11-26",
         "2026-12-03",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-24"
        ],
        "labels": [
         "Oct 1",
@@ -3228,7 +3240,8 @@
         2738645,
         3008749,
         3391831,
-        3656078
+        3656078,
+        3994089
        ],
        "weekly_sales_mt": [
         1047621,
@@ -3242,7 +3255,8 @@
         317709,
         74286,
         298132,
-        455818
+        455818,
+        285331
        ],
        "weekly_ship_mt": [
         25467,
@@ -3256,62 +3270,63 @@
         380909,
         270104,
         383082,
-        264247
+        264247,
+        338011
        ]
       },
       "ship_pace": {
-       "avg5_pct": 22.3,
-       "implied_fy_mt": 16402324,
-       "needed_weekly_mt": 413098,
-       "pace_diff_mt": -934123,
-       "pace_diff_pct": -20.4,
-       "pct_wasde": 17.8,
-       "prior_pct_wasde": 19.6,
-       "remaining_mt": 16937016,
-       "seasonal_expected_mt": 4590201
+       "avg5_pct": 24.1,
+       "implied_fy_mt": 16600536,
+       "needed_weekly_mt": 414975,
+       "pace_diff_mt": -960609,
+       "pace_diff_pct": -19.4,
+       "pct_wasde": 19.4,
+       "prior_pct_wasde": 21.0,
+       "remaining_mt": 16599005,
+       "seasonal_expected_mt": 4954698
       },
-      "total_commit_mt": 8699631,
-      "week_ending": "2026-12-17",
-      "week_num": 12,
-      "weekly_net_sales_mt": 455818,
-      "weekly_shipments_mt": 264247,
-      "weeks_remaining": 41.0
+      "total_commit_mt": 8984962,
+      "week_ending": "2026-12-24",
+      "week_num": 13,
+      "weekly_net_sales_mt": 285331,
+      "weekly_shipments_mt": 338011,
+      "weeks_remaining": 40.0
      },
      "soyoil": {
-      "accum_shipments_mt": 18931,
-      "avg5_commit_mt": 258236,
-      "avg5_commit_share_at_wk": 0.4543,
-      "avg5_ship_mt": 84385,
-      "avg5_ship_share_at_wk": 0.1669,
-      "avg_4wk_sales_mt": 1166,
-      "avg_4wk_shipments_mt": 1377,
+      "accum_shipments_mt": 19682,
+      "avg5_commit_mt": 267999,
+      "avg5_commit_share_at_wk": 0.4671,
+      "avg5_ship_mt": 105607,
+      "avg5_ship_share_at_wk": 0.1933,
+      "avg_4wk_sales_mt": 2096,
+      "avg_4wk_shipments_mt": 1127,
       "commit_pace": {
-       "avg5_pct": 45.4,
-       "implied_fy_mt": 100066,
-       "needed_weekly_mt": 3317,
-       "pace_diff_mt": -36967,
-       "pace_diff_pct": -44.8,
-       "pct_wasde": 25.1,
-       "prior_pct_wasde": 57.9,
-       "remaining_mt": 135977,
-       "seasonal_expected_mt": 82427
+       "avg5_pct": 46.7,
+       "implied_fy_mt": 108377,
+       "needed_weekly_mt": 3270,
+       "pace_diff_mt": -34126,
+       "pace_diff_pct": -40.3,
+       "pct_wasde": 27.9,
+       "prior_pct_wasde": 59.3,
+       "remaining_mt": 130814,
+       "seasonal_expected_mt": 84749
       },
       "destinations": [
        {
-        "accum_mt": 14564,
+        "accum_mt": 15098,
         "country": "Canada",
-        "outstanding_mt": 22736,
-        "share_pct": 82.1,
-        "total_commit_mt": 37300,
-        "weekly_net_mt": 18
+        "outstanding_mt": 22331,
+        "share_pct": 73.9,
+        "total_commit_mt": 37429,
+        "weekly_net_mt": 129
        },
        {
-        "accum_mt": 3423,
+        "accum_mt": 3606,
         "country": "Mexico",
-        "outstanding_mt": 3759,
-        "share_pct": 15.8,
-        "total_commit_mt": 7182,
-        "weekly_net_mt": 2220
+        "outstanding_mt": 8576,
+        "share_pct": 24.1,
+        "total_commit_mt": 12182,
+        "weekly_net_mt": 5000
        },
        {
         "accum_mt": 339,
@@ -3319,7 +3334,7 @@
         "outstanding_mt": 0,
         "share_pct": 0.7,
         "total_commit_mt": 339,
-        "weekly_net_mt": -13
+        "weekly_net_mt": 0
        },
        {
         "accum_mt": 184,
@@ -3333,9 +3348,9 @@
         "accum_mt": 124,
         "country": "Kuwait",
         "outstanding_mt": 0,
-        "share_pct": 0.3,
+        "share_pct": 0.2,
         "total_commit_mt": 124,
-        "weekly_net_mt": 6
+        "weekly_net_mt": 0
        },
        {
         "accum_mt": 91,
@@ -3351,17 +3366,17 @@
       "my_end_year": 2027,
       "next_my_net_sales_mt": 0,
       "next_my_outstanding_mt": 0,
-      "outstanding_mt": 26529,
-      "prior_accum_shipments_mt": 112201,
+      "outstanding_mt": 30941,
+      "prior_accum_shipments_mt": 115222,
       "prior_full_shipments_mt": 367722,
       "prior_my": "2025/26",
-      "prior_outstanding_mt": 145514,
-      "prior_total_commit_mt": 257715,
-      "prior_week_sales_mt": -887,
-      "prior_week_shipments_mt": 870,
-      "prior_year_week_sales_mt": 49197,
-      "prior_year_week_shipments_mt": 16032,
-      "release_date": "2026-12-23",
+      "prior_outstanding_mt": 148731,
+      "prior_total_commit_mt": 263953,
+      "prior_week_sales_mt": 2231,
+      "prior_week_shipments_mt": 1314,
+      "prior_year_week_sales_mt": 6238,
+      "prior_year_week_shipments_mt": 3021,
+      "release_date": "2026-12-31",
       "series": {
        "avg5_commit_cum_mt": [
         66508,
@@ -3591,7 +3606,8 @@
         42237,
         44116,
         43229,
-        45460
+        45460,
+        50623
        ],
        "dates": [
         "2026-10-01",
@@ -3605,7 +3621,8 @@
         "2026-11-26",
         "2026-12-03",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-24"
        ],
        "labels": [
         "Oct 1",
@@ -3781,7 +3798,8 @@
         15173,
         16747,
         17617,
-        18931
+        18931,
+        19682
        ],
        "weekly_sales_mt": [
         9289,
@@ -3795,7 +3813,8 @@
         1442,
         1879,
         -887,
-        2231
+        2231,
+        5163
        ],
        "weekly_ship_mt": [
         0,
@@ -3809,112 +3828,113 @@
         1751,
         1574,
         870,
-        1314
+        1314,
+        751
        ]
       },
       "ship_pace": {
-       "avg5_pct": 16.7,
-       "implied_fy_mt": 113427,
-       "needed_weekly_mt": 3964,
-       "pace_diff_mt": -11351,
-       "pace_diff_pct": -37.5,
-       "pct_wasde": 10.4,
-       "prior_pct_wasde": 25.2,
-       "remaining_mt": 162506,
-       "seasonal_expected_mt": 30282
+       "avg5_pct": 19.3,
+       "implied_fy_mt": 101821,
+       "needed_weekly_mt": 4044,
+       "pace_diff_mt": -15390,
+       "pace_diff_pct": -43.9,
+       "pct_wasde": 10.8,
+       "prior_pct_wasde": 25.9,
+       "remaining_mt": 161755,
+       "seasonal_expected_mt": 35072
       },
-      "total_commit_mt": 45460,
-      "week_ending": "2026-12-17",
-      "week_num": 12,
-      "weekly_net_sales_mt": 2231,
-      "weekly_shipments_mt": 1314,
-      "weeks_remaining": 41.0
+      "total_commit_mt": 50623,
+      "week_ending": "2026-12-24",
+      "week_num": 13,
+      "weekly_net_sales_mt": 5163,
+      "weekly_shipments_mt": 751,
+      "weeks_remaining": 40.0
      },
      "wheat": {
-      "accum_shipments_mt": 9992846,
-      "avg5_commit_mt": 16318434,
-      "avg5_commit_share_at_wk": 0.8194,
-      "avg5_ship_mt": 11099234,
-      "avg5_ship_share_at_wk": 0.5552,
-      "avg_4wk_sales_mt": 547200,
-      "avg_4wk_shipments_mt": 303871,
+      "accum_shipments_mt": 10303865,
+      "avg5_commit_mt": 16556440,
+      "avg5_commit_share_at_wk": 0.8321,
+      "avg5_ship_mt": 11463534,
+      "avg5_ship_share_at_wk": 0.5736,
+      "avg_4wk_sales_mt": 413341,
+      "avg_4wk_shipments_mt": 345246,
       "commit_pace": {
-       "avg5_pct": 81.9,
-       "implied_fy_mt": 18718229,
-       "needed_weekly_mt": 215271,
-       "pace_diff_mt": -1387595,
-       "pace_diff_pct": -8.3,
-       "pct_wasde": 75.1,
-       "prior_pct_wasde": 80.5,
-       "remaining_mt": 5073940,
-       "seasonal_expected_mt": 16725312
+       "avg5_pct": 83.2,
+       "implied_fy_mt": 18793944,
+       "needed_weekly_mt": 211485,
+       "pace_diff_mt": -1346099,
+       "pace_diff_pct": -7.9,
+       "pct_wasde": 76.6,
+       "prior_pct_wasde": 80.9,
+       "remaining_mt": 4773216,
+       "seasonal_expected_mt": 16984540
       },
       "destinations": [
        {
-        "accum_mt": 2336960,
+        "accum_mt": 2437347,
         "country": "Mexico",
-        "outstanding_mt": 970511,
+        "outstanding_mt": 947663,
         "share_pct": 21.6,
-        "total_commit_mt": 3307471,
-        "weekly_net_mt": 92144
+        "total_commit_mt": 3385010,
+        "weekly_net_mt": 77539
        },
        {
         "accum_mt": 1431481,
         "country": "Philippines",
-        "outstanding_mt": 738700,
-        "share_pct": 14.1,
-        "total_commit_mt": 2170181,
-        "weekly_net_mt": 146840
+        "outstanding_mt": 798700,
+        "share_pct": 14.3,
+        "total_commit_mt": 2230181,
+        "weekly_net_mt": 60000
        },
        {
-        "accum_mt": 1187450,
+        "accum_mt": 1217291,
         "country": "Japan",
-        "outstanding_mt": 516945,
-        "share_pct": 11.1,
-        "total_commit_mt": 1704395,
-        "weekly_net_mt": 68854
+        "outstanding_mt": 487615,
+        "share_pct": 10.9,
+        "total_commit_mt": 1704906,
+        "weekly_net_mt": 511
        },
        {
-        "accum_mt": 866934,
+        "accum_mt": 922281,
         "country": "South Korea",
-        "outstanding_mt": 598886,
-        "share_pct": 9.6,
-        "total_commit_mt": 1465820,
-        "weekly_net_mt": 7020
+        "outstanding_mt": 598539,
+        "share_pct": 9.7,
+        "total_commit_mt": 1520820,
+        "weekly_net_mt": 55000
        },
        {
         "accum_mt": 0,
         "country": "Unknown",
-        "outstanding_mt": 1009222,
-        "share_pct": 6.6,
-        "total_commit_mt": 1009222,
-        "weekly_net_mt": -22679
+        "outstanding_mt": 995222,
+        "share_pct": 6.4,
+        "total_commit_mt": 995222,
+        "weekly_net_mt": -14000
        },
        {
-        "accum_mt": 507879,
+        "accum_mt": 540379,
         "country": "Taiwan",
-        "outstanding_mt": 183850,
-        "share_pct": 4.5,
-        "total_commit_mt": 691729,
-        "weekly_net_mt": 0
+        "outstanding_mt": 150750,
+        "share_pct": 4.4,
+        "total_commit_mt": 691129,
+        "weekly_net_mt": -600
        }
       ],
       "hist_years": 5,
       "my": "2026/27",
       "my_end_year": 2027,
-      "next_my_net_sales_mt": 34000,
+      "next_my_net_sales_mt": 0,
       "next_my_outstanding_mt": 167890,
-      "outstanding_mt": 5344871,
-      "prior_accum_shipments_mt": 14464877,
+      "outstanding_mt": 5334576,
+      "prior_accum_shipments_mt": 14890371,
       "prior_full_shipments_mt": 23407952,
       "prior_my": "2025/26",
-      "prior_outstanding_mt": 5436890,
-      "prior_total_commit_mt": 19901767,
-      "prior_week_sales_mt": 493945,
-      "prior_week_shipments_mt": 476096,
-      "prior_year_week_sales_mt": 147834,
-      "prior_year_week_shipments_mt": 627412,
-      "release_date": "2026-12-23",
+      "prior_outstanding_mt": 5106781,
+      "prior_total_commit_mt": 19997152,
+      "prior_week_sales_mt": 458811,
+      "prior_week_shipments_mt": 381260,
+      "prior_year_week_sales_mt": 95385,
+      "prior_year_week_shipments_mt": 425494,
+      "release_date": "2026-12-31",
       "series": {
        "avg5_commit_cum_mt": [
         4918760,
@@ -4161,7 +4181,8 @@
         13985078,
         14384961,
         14878906,
-        15337717
+        15337717,
+        15638441
        ],
        "dates": [
         "2026-06-04",
@@ -4192,7 +4213,8 @@
         "2026-11-26",
         "2026-12-03",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-24"
        ],
        "labels": [
         "Jun 4",
@@ -4385,7 +4407,8 @@
         8922883,
         9135490,
         9611586,
-        9992846
+        9992846,
+        10303865
        ],
        "weekly_sales_mt": [
         666259,
@@ -4416,7 +4439,8 @@
         836161,
         399883,
         493945,
-        458811
+        458811,
+        300724
        ],
        "weekly_ship_mt": [
         266073,
@@ -4447,32 +4471,33 @@
         145522,
         212607,
         476096,
-        381260
+        381260,
+        311019
        ]
       },
       "ship_pace": {
-       "avg5_pct": 55.5,
-       "implied_fy_mt": 17998642,
-       "needed_weekly_mt": 442037,
-       "pace_diff_mt": -1339706,
-       "pace_diff_pct": -11.8,
-       "pct_wasde": 49.0,
-       "prior_pct_wasde": 58.5,
-       "remaining_mt": 10418811,
-       "seasonal_expected_mt": 11332552
+       "avg5_pct": 57.4,
+       "implied_fy_mt": 17963502,
+       "needed_weekly_mt": 447842,
+       "pace_diff_mt": -1404261,
+       "pace_diff_pct": -12.0,
+       "pct_wasde": 50.5,
+       "prior_pct_wasde": 60.3,
+       "remaining_mt": 10107792,
+       "seasonal_expected_mt": 11708126
       },
-      "total_commit_mt": 15337717,
-      "week_ending": "2026-12-17",
-      "week_num": 29,
-      "weekly_net_sales_mt": 458811,
-      "weekly_shipments_mt": 381260,
-      "weeks_remaining": 23.57
+      "total_commit_mt": 15638441,
+      "week_ending": "2026-12-24",
+      "week_num": 30,
+      "weekly_net_sales_mt": 300724,
+      "weekly_shipments_mt": 311019,
+      "weeks_remaining": 22.57
      }
     },
-    "release_date": "2026-12-23",
-    "release_timestamp": "2026-12-23T13:30:19.393",
+    "release_date": "2026-12-31",
+    "release_timestamp": "2026-12-31T13:30:06.537",
     "source": "USDA FAS Export Sales",
-    "week_ending": "2026-12-17"
+    "week_ending": "2026-12-24"
    },
    "wasde_report_month": "December 2026",
    "wasde_report_number": "678",
@@ -4534,7 +4559,7 @@
     }
    }
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-31"
  },
  "grain": {
   "data": {
