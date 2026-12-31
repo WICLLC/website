@@ -205,16 +205,6 @@
 [FGIS] CY2026.csv -> HTTP 200, 12425452 bytes
 [FGIS] WA_GR101 -> HTTP 200
 [FAS] datareleasedates -> 44 commodities
-[FAS] corn (401) MY 2027 -> 692 rows
-[FAS] corn (401) MY 2026 -> 2542 rows
-[FAS] soybeans (801) MY 2027 -> 678 rows
-[FAS] soybeans (801) MY 2026 -> 2303 rows
-[FAS] wheat (107) MY 2027 -> 1312 rows
-[FAS] wheat (107) MY 2026 -> 2869 rows
-[FAS] soymeal (901) MY 2027 -> 580 rows
-[FAS] soymeal (901) MY 2026 -> 2823 rows
-[FAS] soyoil (902) MY 2027 -> 155 rows
-[FAS] soyoil (902) MY 2026 -> 1299 rows
 [AMS] Current Cutout Values  -> HTTP 200
 [AMS] Current Cutout Values keys: ['choice_600_900_current', 'market_location_city', 'market_location_name', 'market_location_state', 'market_type', 'market_type_category', 'narrative', 'office_city', 'office_code', 'office_name', 'office_state', 'published_date', 'report_date', 'report_title', 'select_600_900_current', 'slug_id', 'slug_name', 'trend']
 [AMS] Composite Primal Values  -> HTTP 200
