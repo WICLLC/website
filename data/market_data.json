@@ -1,7 +1,7 @@
 {
  "calendar": {
   "data": {
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "reports": [
     {
      "agency": "USDA World Agricultural Outlook Board",
@@ -58,7 +58,7 @@
     }
    ]
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
  },
  "cot": {
   "data": {
