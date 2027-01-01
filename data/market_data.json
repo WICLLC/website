@@ -4569,7 +4569,7 @@
      "latest": 96777000.0,
      "latest_loaded": "2026-11-10",
      "latest_period": "YEAR",
-     "prior_final": 98713000.0,
+     "prior_final": null,
      "prospective": 95338000.0,
      "year": 2026
     },
@@ -4578,7 +4578,7 @@
      "latest": 86865000.0,
      "latest_loaded": "2026-11-10",
      "latest_period": "YEAR",
-     "prior_final": 81215000.0,
+     "prior_final": null,
      "prospective": 84700000.0,
      "year": 2026
     },
@@ -4587,7 +4587,7 @@
      "latest": 42521000.0,
      "latest_loaded": "2026-09-30",
      "latest_period": "YEAR",
-     "prior_final": 45488000.0,
+     "prior_final": null,
      "prospective": 43775000.0,
      "year": 2026
     }
@@ -4739,7 +4739,7 @@
     }
    }
   },
-  "updated": "2026-11-10"
+  "updated": "2027-01-01"
  },
  "livestock": {
   "data": {
